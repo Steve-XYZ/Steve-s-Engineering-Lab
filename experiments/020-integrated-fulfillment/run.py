@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 import requests
-from temporalio.client import Client, WorkflowFailureError
+from temporalio.client import Client
 from temporalio.worker import Replayer
 from temporalio.api.enums.v1 import EventType
 

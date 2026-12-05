@@ -66,7 +66,7 @@ def inventory_get(tenant):
         a*=1000
     return 200,{"available":a,"stock":{"available":a,"unit":"piece"},"held":h,"shipped":s}
 
-def inventory_post(tenant,body,action):
+def inventory_post(tenant,body,action,source):
     id,qty=body["id"],body["quantity"]
     if type(id) is not int or type(qty) is not int or id<0 or qty<=0:
         return 400,{"error":"invalid"}
@@ -89,7 +89,7 @@ def inventory_post(tenant,body,action):
             else:
                 c.execute("UPDATE stock SET available=available-?,held=held+? WHERE tenant=?",(qty,qty,tenant))
                 c.execute("INSERT INTO orders VALUES(?,?,?,'held')",(tenant,id,qty))
-            if attempt==1 and mode in ("reserve-retry","duplicate-reserve","compound"):
+            if source=="workflow" and attempt==1 and mode in ("reserve-retry","duplicate-reserve","compound"):
                 # Commit happened; the HTTP response is transient failure.
                 return 503,{"error":"response_lost"}
             return 201,{"reservationId":id,"quantity":qty}
@@ -161,7 +161,7 @@ class Handler(BaseHTTPRequestHandler):
                 elif role=="inventory" and method=="POST" and self.path in ("/reserve","/ship","/release"):
                     body=self.body()
                     span.set_attribute("lab.order",body["id"])
-                    status,data=inventory_post(tenant,body,self.path[1:])
+                    status,data=inventory_post(tenant,body,self.path[1:],self.headers.get("X-Lab-Source","pact"))
                 elif role=="carrier" and method=="POST" and self.path=="/dispatch":
                     body=self.body()
                     span.set_attribute("lab.order",body["id"])
