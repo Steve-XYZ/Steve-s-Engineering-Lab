@@ -1,0 +1,92 @@
+{
+  "testedRevision": "9de7bca4987d45fdf3b61ad32fc9eba6914cf5e9",
+  "runId": 47538310189,
+  "jobId": 145730634108,
+  "job": "lean",
+  "conclusion": "success",
+  "results": [
+    {
+      "id": "014",
+      "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+      "cleanProofs": 5,
+      "mutantsRejected": 3,
+      "rows": [
+        {
+          "fault": "duplicate_cancel",
+          "proofRejected": true,
+          "concreteWitness": "example : total (step ⟨2, 3, 0⟩ (.cancel 2)) ≠ 5 := by decide",
+          "diagnostics": "/tmp/tmp2h_u1ycp/duplicate_cancel.lean:38:66: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a ≥ 1\n  a + c ≥ 0\nwhere\n a := ↑n✝\n b := ↑s.available\n c := ↑(s.reserved - n✝)\n'Inventory.history_conservation' depends on axioms: [propext, sorryAx]\n'Inventory.rejects_reservation' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]\n"
+        },
+        {
+          "fault": "lost_shipping",
+          "proofRejected": true,
+          "concreteWitness": "example : total (step ⟨2, 3, 0⟩ (.ship 2)) ≠ 5 := by decide",
+          "diagnostics": "/tmp/tmp2h_u1ycp/lost_shipping.lean:38:66: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a ≥ 1\n  a + b ≥ 0\nwhere\n a := ↑n✝\n b := ↑(s.reserved - n✝)\n'Inventory.history_conservation' depends on axioms: [propext, sorryAx]\n'Inventory.rejects_reservation' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]\n"
+        },
+        {
+          "fault": "unguarded_reserve",
+          "proofRejected": true,
+          "concreteWitness": "example : total (step ⟨3, 0, 0⟩ (.reserve 5)) ≠ 3 := by decide",
+          "diagnostics": "/tmp/tmp2h_u1ycp/unguarded_reserve.lean:38:66: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  b - c ≥ 1\n  a ≥ 0\nwhere\n a := ↑s.reserved\n b := ↑n✝\n c := ↑s.available\n/tmp/tmp2h_u1ycp/unguarded_reserve.lean:53:31: error: unsolved goals\ns : Stock\nn : Nat\nh : s.available < n\n⊢ { available := s.available - n, reserved := s.reserved + n, shipped := s.shipped } = s\n'Inventory.history_conservation' depends on axioms: [propext, sorryAx]\n'Inventory.rejects_reservation' depends on axioms: [propext, sorryAx]\n'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]\n"
+        }
+      ],
+      "axiomReport": "'Inventory.history_conservation' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_reservation' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "018",
+      "cleanProofs": 6,
+      "mutantsRejected": 2,
+      "rows": [
+        {
+          "fault": "cross_tenant_admin",
+          "proofRejected": true,
+          "diagnostics": "/tmp/tmpj65jfiin/cross_tenant_admin.lean:16:29: warning: unused variable `r`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n/tmp/tmpj65jfiin/cross_tenant_admin.lean:31:2: error: unsolved goals\ncase neg\ns : State\na : Nat\nr : Request\nt u : Nat\nh : t ≠ a\nha : ¬a = r.tenant\n⊢ t = r.tenant → u = r.user → r.grant = s t u\n'Access.admin_history_frame' depends on axioms: [propext, sorryAx, Quot.sound]\n'Access.member_history_noop' depends on axioms: [propext]\n'Access.user_frame' depends on axioms: [propext]\n'Access.admin_can_grant_or_revoke' depends on axioms: [propext]\n"
+        },
+        {
+          "fault": "member_escalation",
+          "proofRejected": true,
+          "diagnostics": "/tmp/tmpj65jfiin/member_escalation.lean:39:33: error: unsolved goals\ns : State\na : Nat\nr : Request\n⊢ (fun t u => if t = r.tenant ∧ u = r.user then r.grant else s t u) = s\n'Access.admin_history_frame' depends on axioms: [propext, Quot.sound]\n'Access.member_history_noop' depends on axioms: [propext, sorryAx]\n'Access.user_frame' depends on axioms: [propext]\n'Access.admin_can_grant_or_revoke' depends on axioms: [propext]\n"
+        }
+      ],
+      "axiomReport": "'Access.admin_history_frame' depends on axioms: [propext, Quot.sound]\n'Access.member_history_noop' depends on axioms: [propext]\n'Access.user_frame' depends on axioms: [propext]\n'Access.admin_can_grant_or_revoke' depends on axioms: [propext]\n"
+    }
+  ],
+  "selectedDiagnostics": [
+    "2026-12-05T15:48:28.9406702Z 6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  /home/runner/work/_temp/lean.tar.zst",
+    "2026-12-05T15:48:39.8201648Z Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "2026-12-05T15:48:43.0074067Z 'Inventory.history_conservation' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0075589Z 'Inventory.rejects_reservation' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0101113Z 'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0102391Z 'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0118717Z /tmp/tmp2h_u1ycp/duplicate_cancel.lean:38:66: error: omega could not prove the goal:",
+    "2026-12-05T15:48:43.0130656Z 'Inventory.history_conservation' depends on axioms: [propext, sorryAx]",
+    "2026-12-05T15:48:43.0131547Z 'Inventory.rejects_reservation' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0132496Z 'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0133356Z 'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0134476Z /tmp/tmp2h_u1ycp/lost_shipping.lean:38:66: error: omega could not prove the goal:",
+    "2026-12-05T15:48:43.0140926Z 'Inventory.history_conservation' depends on axioms: [propext, sorryAx]",
+    "2026-12-05T15:48:43.0141764Z 'Inventory.rejects_reservation' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0145672Z 'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0146383Z 'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0147229Z /tmp/tmp2h_u1ycp/unguarded_reserve.lean:38:66: error: omega could not prove the goal:",
+    "2026-12-05T15:48:43.0151245Z /tmp/tmp2h_u1ycp/unguarded_reserve.lean:53:31: error: unsolved goals",
+    "2026-12-05T15:48:43.0153315Z 'Inventory.history_conservation' depends on axioms: [propext, sorryAx]",
+    "2026-12-05T15:48:43.0153792Z 'Inventory.rejects_reservation' depends on axioms: [propext, sorryAx]",
+    "2026-12-05T15:48:43.0154255Z 'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:43.0154690Z 'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:44.1410860Z 'Access.admin_history_frame' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:44.1420504Z 'Access.member_history_noop' depends on axioms: [propext]",
+    "2026-12-05T15:48:44.1424049Z 'Access.user_frame' depends on axioms: [propext]",
+    "2026-12-05T15:48:44.1425041Z 'Access.admin_can_grant_or_revoke' depends on axioms: [propext]",
+    "2026-12-05T15:48:44.1428208Z /tmp/tmpj65jfiin/cross_tenant_admin.lean:31:2: error: unsolved goals",
+    "2026-12-05T15:48:44.1433383Z 'Access.admin_history_frame' depends on axioms: [propext, sorryAx, Quot.sound]",
+    "2026-12-05T15:48:44.1434238Z 'Access.member_history_noop' depends on axioms: [propext]",
+    "2026-12-05T15:48:44.1434921Z 'Access.user_frame' depends on axioms: [propext]",
+    "2026-12-05T15:48:44.1435686Z 'Access.admin_can_grant_or_revoke' depends on axioms: [propext]",
+    "2026-12-05T15:48:44.1436575Z /tmp/tmpj65jfiin/member_escalation.lean:39:33: error: unsolved goals",
+    "2026-12-05T15:48:44.1440050Z 'Access.admin_history_frame' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T15:48:44.1440831Z 'Access.member_history_noop' depends on axioms: [propext, sorryAx]",
+    "2026-12-05T15:48:44.1441455Z 'Access.user_frame' depends on axioms: [propext]",
+    "2026-12-05T15:48:44.1442128Z 'Access.admin_can_grant_or_revoke' depends on axioms: [propext]"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "testedRevision": "9de7bca4987d45fdf3b61ad32fc9eba6914cf5e9",
+  "runId": 47538310189,
+  "jobId": 145730634097,
+  "job": "aspire",
+  "conclusion": "success",
+  "results": [
+    {
+      "id": "017",
+      "dashboardImage": "mcr.microsoft.com/aspire/dashboard:13.6.5",
+      "separateServices": 3,
+      "requests": 6,
+      "spans": 18,
+      "correlatedLogs": 18,
+      "traceDetailRendered": true,
+      "structuredLogsRendered": true,
+      "detachedSpans": 1,
+      "rows": [
+        {
+          "case": "clean",
+          "status": 200,
+          "traceId": "8580f7476ccb5280643a6f03cfa54a22",
+          "connectedSpans": 3,
+          "diagnosis": "none",
+          "expected": "none"
+        },
+        {
+          "case": "inventory-failed",
+          "status": 503,
+          "traceId": "bbbece92ec85349d5b29f7c44c95fe2a",
+          "connectedSpans": 2,
+          "diagnosis": "inventory",
+          "expected": "inventory"
+        },
+        {
+          "case": "carrier-failed",
+          "status": 503,
+          "traceId": "2206837016640565f33e7903147747a5",
+          "connectedSpans": 3,
+          "diagnosis": "carrier",
+          "expected": "carrier"
+        },
+        {
+          "case": "slow-carrier",
+          "status": 200,
+          "traceId": "9cd96f88ff4c5df15a08931815e1ce22",
+          "connectedSpans": 3,
+          "diagnosis": "slow-carrier",
+          "expected": "slow-carrier"
+        },
+        {
+          "case": "broken-context",
+          "status": 503,
+          "traceId": "4c0dd4457bb183a2c173e82953136492",
+          "connectedSpans": 2,
+          "diagnosis": "incomplete",
+          "expected": "incomplete"
+        },
+        {
+          "case": "retry",
+          "status": 200,
+          "traceId": "c56c90265255d8804a1c77f984a0e04f",
+          "connectedSpans": 4,
+          "diagnosis": "recovered-carrier",
+          "expected": "recovered-carrier"
+        }
+      ]
+    }
+  ],
+  "selectedDiagnostics": [
+    "2026-12-05T15:49:26.8603935Z [\"mcr.microsoft.com/aspire/dashboard@sha256:e2b7cf9a4ead932de46c6fa2a289c7d6159cfcf06a51aa65f38253a8fae75407\"]"
+  ]
+}

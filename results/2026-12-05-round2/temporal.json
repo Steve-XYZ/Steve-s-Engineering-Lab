@@ -1,0 +1,96 @@
+{
+  "testedRevision": "9de7bca4987d45fdf3b61ad32fc9eba6914cf5e9",
+  "runId": 47538310189,
+  "jobId": 145730634211,
+  "job": "temporal",
+  "conclusion": "success",
+  "results": [
+    {
+      "id": "015",
+      "sdk": "1.9.0",
+      "server": "Temporal CLI 1.3.0 local dev server",
+      "rows": [
+        {
+          "case": "clean",
+          "mode": "safe",
+          "workerKills": 0,
+          "result": "shipped",
+          "shipments": 1,
+          "expectedShipments": 1,
+          "safe": true,
+          "historyEvents": 24,
+          "maxActivityAttempt": 1,
+          "replayPassed": true
+        },
+        {
+          "case": "naive-crash",
+          "mode": "naive",
+          "workerKills": 1,
+          "result": "shipped",
+          "shipments": 2,
+          "expectedShipments": 1,
+          "safe": false,
+          "historyEvents": 26,
+          "maxActivityAttempt": 2,
+          "replayPassed": true
+        },
+        {
+          "case": "safe-crash",
+          "mode": "safe",
+          "workerKills": 1,
+          "result": "shipped",
+          "shipments": 1,
+          "expectedShipments": 1,
+          "safe": true,
+          "historyEvents": 26,
+          "maxActivityAttempt": 2,
+          "replayPassed": true
+        },
+        {
+          "case": "safe-repeat",
+          "mode": "safe",
+          "workerKills": 2,
+          "result": "shipped",
+          "shipments": 1,
+          "expectedShipments": 1,
+          "safe": true,
+          "historyEvents": 27,
+          "maxActivityAttempt": 3,
+          "replayPassed": true
+        },
+        {
+          "case": "compensation",
+          "mode": "safe",
+          "workerKills": 0,
+          "result": "compensated",
+          "shipments": 0,
+          "expectedShipments": 0,
+          "safe": true,
+          "historyEvents": 27,
+          "maxActivityAttempt": 1,
+          "replayPassed": true
+        }
+      ]
+    },
+    {
+      "id": "019",
+      "oldHistories": 3,
+      "unsafeFreshPassed": 3,
+      "unsafeOldRejected": 3,
+      "compatibleOldPassed": 3,
+      "compatibleNewPassed": 3,
+      "diagnostics": [
+        "Workflow activation completion failed: Failure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'record-decision' does not match activity type of activity command 'audit-review'\", source: \"\", stack_trace: \"\", encoded_attributes: None, cause: None, failure_info: Some(ApplicationFailureInfo(ApplicationFailureInfo { r#type: \"\", non_retryable: false, details: None, next_retry_delay: None })) }), force_cause: NonDeterministicError }",
+        "Workflow activation completion failed: Failure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'record-decision' does not match activity type of activity command 'audit-review'\", source: \"\", stack_trace: \"\", encoded_attributes: None, cause: None, failure_info: Some(ApplicationFailureInfo(ApplicationFailureInfo { r#type: \"\", non_retryable: false, details: None, next_retry_delay: None })) }), force_cause: NonDeterministicError }",
+        "Workflow activation completion failed: Failure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'record-decision' does not match activity type of activity command 'audit-review'\", source: \"\", stack_trace: \"\", encoded_attributes: None, cause: None, failure_info: Some(ApplicationFailureInfo(ApplicationFailureInfo { r#type: \"\", non_retryable: false, details: None, next_retry_delay: None })) }), force_cause: NonDeterministicError }"
+      ]
+    }
+  ],
+  "selectedDiagnostics": [
+    "2026-12-05T15:48:30.3816682Z ca03976fb948b7084f4075dab55afb65915713498577ea68b483a14e3dfcd74e  /home/runner/work/_temp/temporal.tar.gz",
+    "2026-12-05T15:48:30.8031676Z temporal version 1.3.0 (Server 1.27.1, UI 2.36.0)",
+    "2026-12-05T15:49:17.9945941Z \u001b[2m2026-12-05T15:49:17.993232Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2mtemporal_sdk_core::worker::workflow\u001b[0m\u001b[2m:\u001b[0m Failing workflow task \u001b[3mrun_id\u001b[0m\u001b[2m=\u001b[0m01a246e5-373e-7a50-a6e0-e19c65aafb10 \u001b[3mfailure\u001b[0m\u001b[2m=\u001b[0mFailure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'record-decision' does not match activity type of activity command 'audit-review'\", source: \"\", stack_trace: \"\", encoded_attributes: None, cause: None, failure_info: Some(ApplicationFailureInfo(ApplicationFailureInfo { r#type: \"\", non_retryable: false, details: None, next_retry_delay: None })) }), force_cause: NonDeterministicError }",
+    "2026-12-05T15:49:18.0155981Z \u001b[2m2026-12-05T15:49:18.015156Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2mtemporal_sdk_core::worker::workflow\u001b[0m\u001b[2m:\u001b[0m Failing workflow task \u001b[3mrun_id\u001b[0m\u001b[2m=\u001b[0m01a246e5-37ac-7bfe-89e3-f0c0b2693dd8 \u001b[3mfailure\u001b[0m\u001b[2m=\u001b[0mFailure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'record-decision' does not match activity type of activity command 'audit-review'\", source: \"\", stack_trace: \"\", encoded_attributes: None, cause: None, failure_info: Some(ApplicationFailureInfo(ApplicationFailureInfo { r#type: \"\", non_retryable: false, details: None, next_retry_delay: None })) }), force_cause: NonDeterministicError }",
+    "2026-12-05T15:49:18.0384211Z \u001b[2m2026-12-05T15:49:18.037982Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2mtemporal_sdk_core::worker::workflow\u001b[0m\u001b[2m:\u001b[0m Failing workflow task \u001b[3mrun_id\u001b[0m\u001b[2m=\u001b[0m01a246e5-37f5-71cb-ace4-7cd25ea64a23 \u001b[3mfailure\u001b[0m\u001b[2m=\u001b[0mFailure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'record-decision' does not match activity type of activity command 'audit-review'\", source: \"\", stack_trace: \"\", encoded_attributes: None, cause: None, failure_info: Some(ApplicationFailureInfo(ApplicationFailureInfo { r#type: \"\", non_retryable: false, details: None, next_retry_delay: None })) }), force_cause: NonDeterministicError }"
+  ]
+}

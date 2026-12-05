@@ -1,0 +1,455 @@
+{
+  "testedRevision": "9de7bca4987d45fdf3b61ad32fc9eba6914cf5e9",
+  "runId": 47538310189,
+  "conclusion": "success",
+  "experimentCount": 6,
+  "requiredTools": [
+    "Lean",
+    "Temporal",
+    "Pact",
+    "Aspire Dashboard"
+  ],
+  "jobs": {
+    "pact": {
+      "jobId": 145730633958,
+      "conclusion": "success",
+      "results": [
+        "016"
+      ]
+    },
+    "aspire": {
+      "jobId": 145730634097,
+      "conclusion": "success",
+      "results": [
+        "017"
+      ]
+    },
+    "lean": {
+      "jobId": 145730634108,
+      "conclusion": "success",
+      "results": [
+        "014",
+        "018"
+      ]
+    },
+    "temporal": {
+      "jobId": 145730634211,
+      "conclusion": "success",
+      "results": [
+        "015",
+        "019"
+      ]
+    }
+  },
+  "results": {
+    "014": {
+      "id": "014",
+      "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+      "cleanProofs": 5,
+      "mutantsRejected": 3,
+      "rows": [
+        {
+          "fault": "duplicate_cancel",
+          "proofRejected": true,
+          "concreteWitness": "example : total (step ⟨2, 3, 0⟩ (.cancel 2)) ≠ 5 := by decide",
+          "diagnostics": "/tmp/tmp2h_u1ycp/duplicate_cancel.lean:38:66: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a ≥ 1\n  a + c ≥ 0\nwhere\n a := ↑n✝\n b := ↑s.available\n c := ↑(s.reserved - n✝)\n'Inventory.history_conservation' depends on axioms: [propext, sorryAx]\n'Inventory.rejects_reservation' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]\n"
+        },
+        {
+          "fault": "lost_shipping",
+          "proofRejected": true,
+          "concreteWitness": "example : total (step ⟨2, 3, 0⟩ (.ship 2)) ≠ 5 := by decide",
+          "diagnostics": "/tmp/tmp2h_u1ycp/lost_shipping.lean:38:66: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a ≥ 1\n  a + b ≥ 0\nwhere\n a := ↑n✝\n b := ↑(s.reserved - n✝)\n'Inventory.history_conservation' depends on axioms: [propext, sorryAx]\n'Inventory.rejects_reservation' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]\n"
+        },
+        {
+          "fault": "unguarded_reserve",
+          "proofRejected": true,
+          "concreteWitness": "example : total (step ⟨3, 0, 0⟩ (.reserve 5)) ≠ 3 := by decide",
+          "diagnostics": "/tmp/tmp2h_u1ycp/unguarded_reserve.lean:38:66: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  b - c ≥ 1\n  a ≥ 0\nwhere\n a := ↑s.reserved\n b := ↑n✝\n c := ↑s.available\n/tmp/tmp2h_u1ycp/unguarded_reserve.lean:53:31: error: unsolved goals\ns : Stock\nn : Nat\nh : s.available < n\n⊢ { available := s.available - n, reserved := s.reserved + n, shipped := s.shipped } = s\n'Inventory.history_conservation' depends on axioms: [propext, sorryAx]\n'Inventory.rejects_reservation' depends on axioms: [propext, sorryAx]\n'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]\n"
+        }
+      ],
+      "axiomReport": "'Inventory.history_conservation' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_reservation' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_shipping' depends on axioms: [propext, Quot.sound]\n'Inventory.rejects_cancellation' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "015": {
+      "id": "015",
+      "sdk": "1.9.0",
+      "server": "Temporal CLI 1.3.0 local dev server",
+      "rows": [
+        {
+          "case": "clean",
+          "mode": "safe",
+          "workerKills": 0,
+          "result": "shipped",
+          "shipments": 1,
+          "expectedShipments": 1,
+          "safe": true,
+          "historyEvents": 24,
+          "maxActivityAttempt": 1,
+          "replayPassed": true
+        },
+        {
+          "case": "naive-crash",
+          "mode": "naive",
+          "workerKills": 1,
+          "result": "shipped",
+          "shipments": 2,
+          "expectedShipments": 1,
+          "safe": false,
+          "historyEvents": 26,
+          "maxActivityAttempt": 2,
+          "replayPassed": true
+        },
+        {
+          "case": "safe-crash",
+          "mode": "safe",
+          "workerKills": 1,
+          "result": "shipped",
+          "shipments": 1,
+          "expectedShipments": 1,
+          "safe": true,
+          "historyEvents": 26,
+          "maxActivityAttempt": 2,
+          "replayPassed": true
+        },
+        {
+          "case": "safe-repeat",
+          "mode": "safe",
+          "workerKills": 2,
+          "result": "shipped",
+          "shipments": 1,
+          "expectedShipments": 1,
+          "safe": true,
+          "historyEvents": 27,
+          "maxActivityAttempt": 3,
+          "replayPassed": true
+        },
+        {
+          "case": "compensation",
+          "mode": "safe",
+          "workerKills": 0,
+          "result": "compensated",
+          "shipments": 0,
+          "expectedShipments": 0,
+          "safe": true,
+          "historyEvents": 27,
+          "maxActivityAttempt": 1,
+          "replayPassed": true
+        }
+      ]
+    },
+    "016": {
+      "id": "016",
+      "pact": "3.2.0",
+      "consumers": 2,
+      "interactions": 4,
+      "providerVersions": 6,
+      "rows": [
+        {
+          "provider": "additive",
+          "web": {
+            "passed": true,
+            "errors": []
+          },
+          "mobile": {
+            "passed": true,
+            "errors": []
+          },
+          "sequential": {
+            "availableAfterRetries": 3,
+            "passed": true
+          },
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "remove-legacy",
+          "web": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between LegacyWeb and Inventory Given alpha has five units - legacy reads stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "[\"displayName\",\"sku\",\"stock\"]",
+                      "expected": "[\"available\",\"sku\"]",
+                      "mismatch": "Actual map is missing the following keys: available",
+                      "path": "$",
+                      "type": "BodyMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "mobile": {
+            "passed": true,
+            "errors": []
+          },
+          "sequential": null,
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "remove-mobile",
+          "web": {
+            "passed": true,
+            "errors": []
+          },
+          "mobile": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between MobileFulfillment and Inventory Given alpha has five units - mobile reads stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "[\"available\",\"displayName\",\"sku\"]",
+                      "expected": "[\"sku\",\"stock\"]",
+                      "mismatch": "Actual map is missing the following keys: stock",
+                      "path": "$",
+                      "type": "BodyMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "sequential": null,
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "unit-drift",
+          "web": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between LegacyWeb and Inventory Given alpha has five units - legacy reads stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "5000",
+                      "expected": "5",
+                      "mismatch": "Expected 5000 (Integer) to be equal to 5 (Integer)",
+                      "path": "$.available",
+                      "type": "BodyMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "mobile": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between MobileFulfillment and Inventory Given alpha has five units - mobile reads stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "5000",
+                      "expected": "5",
+                      "mismatch": "Expected 5000 (Integer) to be equal to 5 (Integer)",
+                      "path": "$.stock.available",
+                      "type": "BodyMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "sequential": null,
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "tenant-leak",
+          "web": {
+            "passed": true,
+            "errors": []
+          },
+          "mobile": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between MobileFulfillment and Inventory Given alpha has five units - other tenant cannot see alpha stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "[\"available\",\"displayName\",\"sku\",\"stock\"]",
+                      "expected": "[\"error\"]",
+                      "mismatch": "Actual map is missing the following keys: error",
+                      "path": "$",
+                      "type": "BodyMismatch"
+                    },
+                    {
+                      "actual": 200,
+                      "expected": 404,
+                      "mismatch": "expected 404 but was 200",
+                      "type": "StatusMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "sequential": null,
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "duplicate-effect",
+          "web": {
+            "passed": true,
+            "errors": []
+          },
+          "mobile": {
+            "passed": true,
+            "errors": []
+          },
+          "sequential": {
+            "availableAfterRetries": 1,
+            "passed": false
+          },
+          "providerStateCalls": 4
+        }
+      ]
+    },
+    "017": {
+      "id": "017",
+      "dashboardImage": "mcr.microsoft.com/aspire/dashboard:13.6.5",
+      "separateServices": 3,
+      "requests": 6,
+      "spans": 18,
+      "correlatedLogs": 18,
+      "traceDetailRendered": true,
+      "structuredLogsRendered": true,
+      "detachedSpans": 1,
+      "rows": [
+        {
+          "case": "clean",
+          "status": 200,
+          "traceId": "8580f7476ccb5280643a6f03cfa54a22",
+          "connectedSpans": 3,
+          "diagnosis": "none",
+          "expected": "none"
+        },
+        {
+          "case": "inventory-failed",
+          "status": 503,
+          "traceId": "bbbece92ec85349d5b29f7c44c95fe2a",
+          "connectedSpans": 2,
+          "diagnosis": "inventory",
+          "expected": "inventory"
+        },
+        {
+          "case": "carrier-failed",
+          "status": 503,
+          "traceId": "2206837016640565f33e7903147747a5",
+          "connectedSpans": 3,
+          "diagnosis": "carrier",
+          "expected": "carrier"
+        },
+        {
+          "case": "slow-carrier",
+          "status": 200,
+          "traceId": "9cd96f88ff4c5df15a08931815e1ce22",
+          "connectedSpans": 3,
+          "diagnosis": "slow-carrier",
+          "expected": "slow-carrier"
+        },
+        {
+          "case": "broken-context",
+          "status": 503,
+          "traceId": "4c0dd4457bb183a2c173e82953136492",
+          "connectedSpans": 2,
+          "diagnosis": "incomplete",
+          "expected": "incomplete"
+        },
+        {
+          "case": "retry",
+          "status": 200,
+          "traceId": "c56c90265255d8804a1c77f984a0e04f",
+          "connectedSpans": 4,
+          "diagnosis": "recovered-carrier",
+          "expected": "recovered-carrier"
+        }
+      ]
+    },
+    "018": {
+      "id": "018",
+      "cleanProofs": 6,
+      "mutantsRejected": 2,
+      "rows": [
+        {
+          "fault": "cross_tenant_admin",
+          "proofRejected": true,
+          "diagnostics": "/tmp/tmpj65jfiin/cross_tenant_admin.lean:16:29: warning: unused variable `r`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n/tmp/tmpj65jfiin/cross_tenant_admin.lean:31:2: error: unsolved goals\ncase neg\ns : State\na : Nat\nr : Request\nt u : Nat\nh : t ≠ a\nha : ¬a = r.tenant\n⊢ t = r.tenant → u = r.user → r.grant = s t u\n'Access.admin_history_frame' depends on axioms: [propext, sorryAx, Quot.sound]\n'Access.member_history_noop' depends on axioms: [propext]\n'Access.user_frame' depends on axioms: [propext]\n'Access.admin_can_grant_or_revoke' depends on axioms: [propext]\n"
+        },
+        {
+          "fault": "member_escalation",
+          "proofRejected": true,
+          "diagnostics": "/tmp/tmpj65jfiin/member_escalation.lean:39:33: error: unsolved goals\ns : State\na : Nat\nr : Request\n⊢ (fun t u => if t = r.tenant ∧ u = r.user then r.grant else s t u) = s\n'Access.admin_history_frame' depends on axioms: [propext, Quot.sound]\n'Access.member_history_noop' depends on axioms: [propext, sorryAx]\n'Access.user_frame' depends on axioms: [propext]\n'Access.admin_can_grant_or_revoke' depends on axioms: [propext]\n"
+        }
+      ],
+      "axiomReport": "'Access.admin_history_frame' depends on axioms: [propext, Quot.sound]\n'Access.member_history_noop' depends on axioms: [propext]\n'Access.user_frame' depends on axioms: [propext]\n'Access.admin_can_grant_or_revoke' depends on axioms: [propext]\n"
+    },
+    "019": {
+      "id": "019",
+      "oldHistories": 3,
+      "unsafeFreshPassed": 3,
+      "unsafeOldRejected": 3,
+      "compatibleOldPassed": 3,
+      "compatibleNewPassed": 3,
+      "diagnostics": [
+        "Workflow activation completion failed: Failure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'record-decision' does not match activity type of activity command 'audit-review'\", source: \"\", stack_trace: \"\", encoded_attributes: None, cause: None, failure_info: Some(ApplicationFailureInfo(ApplicationFailureInfo { r#type: \"\", non_retryable: false, details: None, next_retry_delay: None })) }), force_cause: NonDeterministicError }",
+        "Workflow activation completion failed: Failure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'record-decision' does not match activity type of activity command 'audit-review'\", source: \"\", stack_trace: \"\", encoded_attributes: None, cause: None, failure_info: Some(ApplicationFailureInfo(ApplicationFailureInfo { r#type: \"\", non_retryable: false, details: None, next_retry_delay: None })) }), force_cause: NonDeterministicError }",
+        "Workflow activation completion failed: Failure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'record-decision' does not match activity type of activity command 'audit-review'\", source: \"\", stack_trace: \"\", encoded_attributes: None, cause: None, failure_info: Some(ApplicationFailureInfo(ApplicationFailureInfo { r#type: \"\", non_retryable: false, details: None, next_retry_delay: None })) }), force_cause: NonDeterministicError }"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "name": "aspire-dashboard-evidence",
+      "id": 15940800243,
+      "size": 168002,
+      "expired": false,
+      "url": "https://github.com/Steve-XYZ/Steve-s-Engineering-Lab/actions/runs/47538310189/artifacts/15940800243"
+    },
+    {
+      "name": "pact-contracts-and-results",
+      "id": 15940411807,
+      "size": 2130,
+      "expired": false,
+      "url": "https://github.com/Steve-XYZ/Steve-s-Engineering-Lab/actions/runs/47538310189/artifacts/15940411807"
+    },
+    {
+      "name": "temporal-histories",
+      "id": 15940317112,
+      "size": 27970,
+      "expired": false,
+      "url": "https://github.com/Steve-XYZ/Steve-s-Engineering-Lab/actions/runs/47538310189/artifacts/15940317112"
+    }
+  ],
+  "priorRuns": [
+    {
+      "runId": 47537985166,
+      "issues": [
+        "tenant proof case split",
+        "Pact verifier host mismatch",
+        "Playwright Ubuntu 26.04 incompatibility"
+      ]
+    },
+    {
+      "runId": 47538108225,
+      "issues": [
+        "Aspire exported Boolean attributes as strings"
+      ]
+    }
+  ]
+}
