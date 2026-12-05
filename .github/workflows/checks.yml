@@ -1,0 +1,14 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m unittest discover -s experiments/001-ledger-invariants -v
+      - run: python3 experiments/001-ledger-invariants/run.py --seed 42 --cases 100 --steps 30
