@@ -84,7 +84,17 @@ def classify(spans,root_status):
     assert len(roots)==1 and roots[0]["service"]=="lab-checkout"
     ids={s["spanId"] for s in spans}
     assert all(not s["parentSpanId"] or s["parentSpanId"] in ids for s in spans)
-    causes=[s["attr"]["lab.role"] for s in spans if s["attr"].get("lab.local_error") is True]
+    # Aspire's telemetry export represents attributes as strings, including
+    # Boolean attributes received over OTLP. Normalize only these two values.
+    def local_error(span):
+        value=span["attr"]["lab.local_error"]
+        if value is True or value=="true":
+            return True
+        if value is False or value=="false":
+            return False
+        raise ValueError(f"unexpected local_error attribute: {value!r}")
+    assert int(roots[0]["attr"]["http.status_code"])==root_status
+    causes=[s["attr"]["lab.role"] for s in spans if local_error(s)]
     if root_status>=400:
         return causes[0] if len(set(causes))==1 else "incomplete"
     if causes:
