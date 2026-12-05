@@ -1,0 +1,194 @@
+{
+  "testedRevision": "9de7bca4987d45fdf3b61ad32fc9eba6914cf5e9",
+  "runId": 47538310189,
+  "jobId": 145730633958,
+  "job": "pact",
+  "conclusion": "success",
+  "results": [
+    {
+      "id": "016",
+      "pact": "3.2.0",
+      "consumers": 2,
+      "interactions": 4,
+      "providerVersions": 6,
+      "rows": [
+        {
+          "provider": "additive",
+          "web": {
+            "passed": true,
+            "errors": []
+          },
+          "mobile": {
+            "passed": true,
+            "errors": []
+          },
+          "sequential": {
+            "availableAfterRetries": 3,
+            "passed": true
+          },
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "remove-legacy",
+          "web": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between LegacyWeb and Inventory Given alpha has five units - legacy reads stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "[\"displayName\",\"sku\",\"stock\"]",
+                      "expected": "[\"available\",\"sku\"]",
+                      "mismatch": "Actual map is missing the following keys: available",
+                      "path": "$",
+                      "type": "BodyMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "mobile": {
+            "passed": true,
+            "errors": []
+          },
+          "sequential": null,
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "remove-mobile",
+          "web": {
+            "passed": true,
+            "errors": []
+          },
+          "mobile": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between MobileFulfillment and Inventory Given alpha has five units - mobile reads stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "[\"available\",\"displayName\",\"sku\"]",
+                      "expected": "[\"sku\",\"stock\"]",
+                      "mismatch": "Actual map is missing the following keys: stock",
+                      "path": "$",
+                      "type": "BodyMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "sequential": null,
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "unit-drift",
+          "web": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between LegacyWeb and Inventory Given alpha has five units - legacy reads stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "5000",
+                      "expected": "5",
+                      "mismatch": "Expected 5000 (Integer) to be equal to 5 (Integer)",
+                      "path": "$.available",
+                      "type": "BodyMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "mobile": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between MobileFulfillment and Inventory Given alpha has five units - mobile reads stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "5000",
+                      "expected": "5",
+                      "mismatch": "Expected 5000 (Integer) to be equal to 5 (Integer)",
+                      "path": "$.stock.available",
+                      "type": "BodyMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "sequential": null,
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "tenant-leak",
+          "web": {
+            "passed": true,
+            "errors": []
+          },
+          "mobile": {
+            "passed": false,
+            "errors": [
+              {
+                "interaction": "Verifying a pact between MobileFulfillment and Inventory Given alpha has five units - other tenant cannot see alpha stock",
+                "mismatch": {
+                  "interactionId": "",
+                  "mismatches": [
+                    {
+                      "actual": "[\"available\",\"displayName\",\"sku\",\"stock\"]",
+                      "expected": "[\"error\"]",
+                      "mismatch": "Actual map is missing the following keys: error",
+                      "path": "$",
+                      "type": "BodyMismatch"
+                    },
+                    {
+                      "actual": 200,
+                      "expected": 404,
+                      "mismatch": "expected 404 but was 200",
+                      "type": "StatusMismatch"
+                    }
+                  ],
+                  "type": "mismatches"
+                }
+              }
+            ]
+          },
+          "sequential": null,
+          "providerStateCalls": 4
+        },
+        {
+          "provider": "duplicate-effect",
+          "web": {
+            "passed": true,
+            "errors": []
+          },
+          "mobile": {
+            "passed": true,
+            "errors": []
+          },
+          "sequential": {
+            "availableAfterRetries": 1,
+            "passed": false
+          },
+          "providerStateCalls": 4
+        }
+      ]
+    }
+  ],
+  "selectedDiagnostics": []
+}
