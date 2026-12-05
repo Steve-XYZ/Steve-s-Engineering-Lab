@@ -29,3 +29,18 @@ Every experiment has its own setup, run commands, acceptance condition and limit
 The lab compares techniques against explicit contracts and frozen controls. A synthetic success is not production readiness; record unresolved issues. Do not adopt new global guidance without representative evidence.
 
 The lab is independent of [Steve's Agents](https://github.com/Steve-XYZ/Steve-s-Agents). Findings can become project-owned tests, tools or conditional references. Historical task replay belongs in the Engineering Time Machine. Use synthetic or personally owned material only: no employer code, data, credentials, private traces, paid API calls or production access by default.
+
+## Advanced research: round two
+
+Six experiments extend the first research wave to real formal proofs, durable workflows, independently evolving consumers and cross-process diagnostics.
+
+| Experiment | Question | Required tools |
+| --- | --- | --- |
+| [014](experiments/014-lean-inventory) | Does stock conservation hold for arbitrary reservation, cancellation and shipping histories? | Lean 4 |
+| [015](experiments/015-temporal-fulfillment) | Can a real workflow recover a killed worker without repeating external effects? | Temporal |
+| [016](experiments/016-pact-api-evolution) | Which provider versions can serve two independently evolving consumers? | Pact |
+| [017](experiments/017-aspire-distributed-incidents) | Can actual dashboard telemetry attribute distributed failures, retries and missing context? | Aspire Dashboard, OpenTelemetry, Playwright |
+| [018](experiments/018-lean-tenant-isolation) | Can a trusted-principal grant API preserve isolation for arbitrary histories? | Lean 4 |
+| [019](experiments/019-temporal-replay) | Can fresh tests pass while an upgrade breaks recorded workflow histories? | Temporal |
+
+See [round-two results](RESULTS-ROUND2.md) and the [advanced research workflow](.github/workflows/advanced-research.yml). Each experiment requires its named tool; missing tooling is a failed or unexecuted arm, never a substitute pass. No rollout to real projects is implied.

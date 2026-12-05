@@ -3,7 +3,8 @@ on:
   push:
     branches: [main, 'research/**']
     paths:
-      - 'experiments/**'
+      - 'experiments/00[2-9]-*/**'
+      - 'experiments/01[0-3]-*/**'
       - 'package.json'
       - 'package-lock.json'
       - 'requirements-lab.txt'
