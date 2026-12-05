@@ -1,0 +1,113 @@
+{
+  "testedRevision": "967740f13175bbf982d2945c92c701d1eabeff0d",
+  "runId": 47534884485,
+  "jobId": 145719991132,
+  "job": "postgres",
+  "conclusion": "success",
+  "measurements": [
+    {
+      "id": "008-postgres",
+      "faults": 7,
+      "smokeDetected": 1,
+      "contractDetected": 7,
+      "cleanFalsePositives": 0,
+      "cases": [
+        {
+          "case": "clean",
+          "clean": true,
+          "smokePassed": true,
+          "contractPassed": true,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": true
+        },
+        {
+          "case": "additive",
+          "clean": true,
+          "smokePassed": true,
+          "contractPassed": true,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": true
+        },
+        {
+          "case": "rescale",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": false,
+          "schemaErrors": [],
+          "semanticPassed": false
+        },
+        {
+          "case": "wrong_currency",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'USD' was expected"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "rename_column",
+          "clean": false,
+          "smokePassed": false,
+          "contractPassed": false,
+          "oldQueryPassed": false,
+          "schemaErrors": [
+            "'id' is a required property",
+            "'balanceMinor' is a required property",
+            "'currency' is a required property"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "rename_field",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'balanceMinor' is a required property"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "amount_string",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'1250' is not of type 'integer'"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "wrong_amount",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": false
+        },
+        {
+          "case": "negative_amount",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "-1 is less than the minimum of 0"
+          ],
+          "semanticPassed": false
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "selectedDiagnostics": []
+}

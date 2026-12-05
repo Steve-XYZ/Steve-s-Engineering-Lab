@@ -1,26 +1,31 @@
 # Steve's Engineering Lab
 
-A personal laboratory for learning engineering techniques that let humans and coding agents build more ambitious, reliable software. The goal is to discover capabilities worth adopting in real projects, not collect tools or expand Steve's Agents with untested instructions.
+A personal laboratory for learning techniques that let humans and coding agents build ambitious, reliable software. Discover capabilities worth adopting in real projects, not a collection of tools or new instructions.
 
-## Start here
+## Research
 
-- [Research roadmap](ROADMAP.md): prioritized questions, techniques and candidate tools.
-- [Experiment template](EXPERIMENT.md): the minimum record for a reproducible experiment.
-- [001: Ledger invariants](experiments/001-ledger-invariants/README.md): a small, dependency-free starting experiment for generated operation sequences and replayable counterexamples.
+- [Roadmap](ROADMAP.md): prioritized questions and candidates.
+- [Experiment template](EXPERIMENT.md): the minimum reproducible record.
+- [Results](RESULTS.md): measured outcomes, limitations and adoption decisions.
 
-Run the first experiment with Python 3.11 or later:
+| Experiment | Question | Main tools |
+| --- | --- | --- |
+| [001](experiments/001-ledger-invariants) | Generated ledger histories smoke test | Python |
+| [002](experiments/002-property-tests) | Properties vs examples on 24 witnessed faults | fast-check |
+| [003](experiments/003-mutation-feedback) | Do boundary and property tests kill more mutants? | StrykerJS |
+| [004](experiments/004-typed-domain) | Can types and runtime schemas rule out invalid states? | TypeScript, Effect |
+| [005](experiments/005-architecture-fitness) | Can dependency rules catch architectural drift? | dependency-cruiser |
+| [006](experiments/006-observability) | Can traces attribute a failed request? | OpenTelemetry |
+| [007](experiments/007-performance) | Can measurement establish a faster algorithm? | BenchmarkDotNet, Python |
+| [008](experiments/008-contract-verification) | Can contracts detect migration and API drift? | SQLite, PostgreSQL, Testcontainers, JSON Schema |
+| [009](experiments/009-concurrency) | Can controlled schedules expose overspending? | Coyote, exhaustive small model |
+| [010](experiments/010-state-model) | Can finite-state exploration find double settlement? | TLA+, TLC |
+| [011](experiments/011-fault-simulation) | Can a model survive duplicated messages and faults? | Seeded simulator |
+| [012](experiments/012-verified-allocation) | Can proofs catch out-of-bound defects? | Dafny |
+| [013](experiments/013-durable-workflow) | Can a workflow survive real process crashes? | SQLite, subprocesses |
 
-```sh
-python3 experiments/001-ledger-invariants/run.py --seed 42 --cases 100 --steps 30
-python3 -m unittest discover -s experiments/001-ledger-invariants -v
-```
+Every experiment has its own setup, run commands, acceptance condition and limitations. Install Node and Python dependencies only when needed. Run the numbered experiment from the root, or use the [research CI workflow](.github/workflows/research.yml). .NET, Java, Docker and Dafny are only needed for their own experiments.
 
-The first command runs a correct reference candidate and a deliberately faulty candidate against an independent ledger oracle. The faulty candidate should fail, with its seed and operation trace printed. The test command checks the runner and the illustrative defect. Neither command uses external services or model tokens.
+The lab compares techniques against explicit contracts and frozen controls. A synthetic success is not production readiness; record unresolved issues. Do not adopt new global guidance without representative evidence.
 
-## Working model
-
-Each experiment starts with a concrete engineering question and a cheap baseline. Compare alternatives against the same contract and workload. Measure correctness, failure detection, resource use, and human intervention where relevant. Keep the reproduction, evidence, limitations and adoption decision. Do not turn a successful experiment into a global rule until it proves useful on a representative project.
-
-The lab is separate from [Steve's Agents](https://github.com/Steve-XYZ/Steve-s-Agents). Findings can become project-owned tests, small tools, conditional skill references, or no change at all. Historical task replay belongs to the Engineering Time Machine; this lab tests new engineering techniques.
-
-Use synthetic examples and personally owned code only. Never import employer repositories, data, credentials, internal tickets, or private traces. No paid API calls or production access by default.
+The lab is independent of [Steve's Agents](https://github.com/Steve-XYZ/Steve-s-Agents). Findings can become project-owned tests, tools or conditional references. Historical task replay belongs in the Engineering Time Machine. Use synthetic or personally owned material only: no employer code, data, credentials, private traces, paid API calls or production access by default.

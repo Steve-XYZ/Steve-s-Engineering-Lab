@@ -1,0 +1,4 @@
+opentelemetry-sdk==1.29.0
+jsonschema==4.23.0
+testcontainers[postgres]==4.7.0
+psycopg2-binary==2.9.10

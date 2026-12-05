@@ -1,0 +1,3028 @@
+{
+  "testedRevision": "967740f13175bbf982d2945c92c701d1eabeff0d",
+  "runId": 47534884485,
+  "jobId": 145719990928,
+  "job": "javascript",
+  "conclusion": "success",
+  "measurements": [
+    {
+      "id": "002",
+      "faults": 24,
+      "examples": 10,
+      "exampleDetected": 11,
+      "combinedDetected": 24,
+      "generatedDetected": 24,
+      "cleanFalsePositives": 0,
+      "seedList": [
+        42,
+        81,
+        113,
+        291
+      ],
+      "maxRunsPerFault": 2000,
+      "exampleMs": 3.929540000000003,
+      "generatedMs": 139.23213099999998,
+      "survivors": []
+    },
+    {
+      "id": "003",
+      "heldoutFaults": 5,
+      "arms": [
+        {
+          "mode": "example",
+          "counts": {
+            "Killed": 34,
+            "Survived": 9
+          },
+          "mutants": 43,
+          "externalDetected": 0,
+          "external": [],
+          "ms": 7083.6457199999995
+        },
+        {
+          "mode": "boundary",
+          "counts": {
+            "Killed": 41,
+            "Survived": 2
+          },
+          "mutants": 43,
+          "externalDetected": 5,
+          "external": [
+            "rejectExact",
+            "roundUp",
+            "missingCap",
+            "acceptFractionalBalance",
+            "rejectUpperBoundary"
+          ],
+          "ms": 6771.552542999999
+        },
+        {
+          "mode": "property",
+          "counts": {
+            "Killed": 41,
+            "Survived": 2
+          },
+          "mutants": 43,
+          "externalDetected": 5,
+          "external": [
+            "rejectExact",
+            "roundUp",
+            "missingCap",
+            "acceptFractionalBalance",
+            "rejectUpperBoundary"
+          ],
+          "ms": 6975.981511000002
+        }
+      ]
+    },
+    {
+      "id": "004",
+      "staticNegativeCases": 6,
+      "validRuntime": 3,
+      "invalidRuntime": 12,
+      "baselineRejected": 3,
+      "schemaRejected": 12,
+      "cleanFalsePositives": 0
+    },
+    {
+      "id": "005",
+      "faults": 5,
+      "syntaxDetected": 0,
+      "rulesDetected": 5,
+      "cleanFalsePositives": 0,
+      "cases": [
+        {
+          "name": "clean",
+          "expected": null,
+          "observed": [],
+          "gateExit": 0
+        },
+        {
+          "name": "domain_infra",
+          "expected": "domain-isolation",
+          "observed": [
+            "domain-isolation"
+          ],
+          "gateExit": 1
+        },
+        {
+          "name": "domain_app",
+          "expected": "domain-isolation",
+          "observed": [
+            "domain-isolation",
+            "no-cycle"
+          ],
+          "gateExit": 2
+        },
+        {
+          "name": "app_infra",
+          "expected": "app-port",
+          "observed": [
+            "app-port"
+          ],
+          "gateExit": 1
+        },
+        {
+          "name": "cycle",
+          "expected": "no-cycle",
+          "observed": [
+            "no-cycle"
+          ],
+          "gateExit": 1
+        },
+        {
+          "name": "missing",
+          "expected": "resolved",
+          "observed": [
+            "resolved"
+          ],
+          "gateExit": 1
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      {
+        "fault": "duplicate_deposit",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 2,
+          "seed": 42,
+          "path": "1:2:0:0:1:2:2:2:3:4:4:4:2:2:0:1:1:1",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 17
+        },
+        "baselineMs": 0.0317980000000091,
+        "generatedMs": 3.6579260000000033
+      },
+      {
+        "fault": "duplicate_withdraw",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 2,
+          "seed": 42,
+          "path": "1:2:1:5:5:6:5:4:7:7:7:7:7:7:7:7:7:7",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 3,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "withdraw",
+              "id": 3,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 17
+        },
+        "baselineMs": 0.11069800000001351,
+        "generatedMs": 4.668080000000003
+      },
+      {
+        "fault": "duplicate_transfer",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 5,
+          "seed": 42,
+          "path": "4:2:1:5:6:5:8:8:8:8:8:7:7:7:7:7",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 2,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "transfer",
+              "id": 2,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 15
+        },
+        "baselineMs": 0.04008099999998649,
+        "generatedMs": 4.9919419999999946
+      },
+      {
+        "fault": "duplicate_reverse",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 2,
+          "seed": 42,
+          "path": "1:2:0:0:1:2:2:2:3:3:4:4:4:4:4:3:3:3:3:3",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "reverse",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 19
+        },
+        "baselineMs": 0.03884899999999902,
+        "generatedMs": 3.516249999999985
+      },
+      {
+        "fault": "reject_exact",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 3,
+          "seed": 42,
+          "path": "2:0:1:1:2",
+          "counterexample": [
+            {
+              "kind": "withdraw",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 10,
+              "ref": 0
+            }
+          ],
+          "shrinks": 4
+        },
+        "baselineMs": 0.039680000000004156,
+        "generatedMs": 2.8704199999999958
+      },
+      {
+        "fault": "overdraw_withdraw",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 3,
+          "seed": 42,
+          "path": "2:2:2:2:2:2:4:4:5",
+          "counterexample": [
+            {
+              "kind": "withdraw",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "withdraw",
+              "id": 1,
+              "a": 0,
+              "b": 1,
+              "n": 10,
+              "ref": 0
+            }
+          ],
+          "shrinks": 8
+        },
+        "baselineMs": 0.019639999999981228,
+        "generatedMs": 3.6885429999999815
+      },
+      {
+        "fault": "overdraw_transfer",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 12,
+          "seed": 42,
+          "path": "11:1:1:2:5:5:5:5:4:4:4:4:4",
+          "counterexample": [
+            {
+              "kind": "transfer",
+              "id": 0,
+              "a": 1,
+              "b": 0,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 12
+        },
+        "baselineMs": 0.018598999999994703,
+        "generatedMs": 5.257355000000018
+      },
+      {
+        "fault": "zero",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 4,
+          "seed": 42,
+          "path": "3:2:1:1:2:2:2:2:2:2:2",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 0,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 10
+        },
+        "baselineMs": 0.046531000000015865,
+        "generatedMs": 1.3124430000000018
+      },
+      {
+        "fault": "negative",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 4,
+          "seed": 42,
+          "path": "3:0:0:0:1",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": -1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 4
+        },
+        "baselineMs": 0.03967000000000098,
+        "generatedMs": 0.4211689999999919
+      },
+      {
+        "fault": "fraction",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 7,
+          "seed": 42,
+          "path": "6:2:1:2:3:3:2:2:2:2:2:2",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 0.5,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 11
+        },
+        "baselineMs": 0.034622999999982085,
+        "generatedMs": 3.3312290000000075
+      },
+      {
+        "fault": "bad_source",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 6,
+          "seed": 42,
+          "path": "5:1:0:0:1:2:2:2:2:2:2:2",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 2,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 11
+        },
+        "baselineMs": 0.04168400000000361,
+        "generatedMs": 2.799402000000015
+      },
+      {
+        "fault": "bad_destination",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 7,
+          "seed": 42,
+          "path": "6:4:4:4:4:4:3:3:3:3:3:3",
+          "counterexample": [
+            {
+              "kind": "transfer",
+              "id": 0,
+              "a": 0,
+              "b": 2,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 11
+        },
+        "baselineMs": 2.1182369999999935,
+        "generatedMs": 2.6808910000000026
+      },
+      {
+        "fault": "self_transfer",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 8,
+          "seed": 42,
+          "path": "7:1:0:2:3:3:3:3:3:3",
+          "counterexample": [
+            {
+              "kind": "transfer",
+              "id": 0,
+              "a": 1,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 9
+        },
+        "baselineMs": 0.03970999999998526,
+        "generatedMs": 3.607268999999974
+      },
+      {
+        "fault": "no_debit",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 5,
+          "seed": 42,
+          "path": "4:2:2:4:4:2:2:2:2:2",
+          "counterexample": [
+            {
+              "kind": "transfer",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 9
+        },
+        "baselineMs": 0.012488999999987982,
+        "generatedMs": 3.3704989999999952
+      },
+      {
+        "fault": "no_credit",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 5,
+          "seed": 42,
+          "path": "4:2:2:4:4:2:2:2:2:2",
+          "counterexample": [
+            {
+              "kind": "transfer",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 9
+        },
+        "baselineMs": 0.012067999999999302,
+        "generatedMs": 1.4625410000000159
+      },
+      {
+        "fault": "credit_extra",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 5,
+          "seed": 42,
+          "path": "4:2:2:4:4:2:2:2:2:2",
+          "counterexample": [
+            {
+              "kind": "transfer",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 9
+        },
+        "baselineMs": 0.011847999999986314,
+        "generatedMs": 1.3305900000000008
+      },
+      {
+        "fault": "credit_short",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 5,
+          "seed": 42,
+          "path": "4:2:2:4:4:2:2:2:2:2",
+          "counterexample": [
+            {
+              "kind": "transfer",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 9
+        },
+        "baselineMs": 0.010736000000008517,
+        "generatedMs": 1.2039680000000033
+      },
+      {
+        "fault": "reverse_twice",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 144,
+          "seed": 42,
+          "path": "143:1:1:3:3:6:6:6:6:12:12:14:14:14:14:14:14:14:14",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 2,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "reverse",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 2
+            },
+            {
+              "kind": "reverse",
+              "id": 3,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 2
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 18
+        },
+        "baselineMs": 0.03273999999998978,
+        "generatedMs": 39.405034
+      },
+      {
+        "fault": "reverse_sign",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 2,
+          "seed": 42,
+          "path": "1:2:1:5:5:6:3:4:5:5:5:7:6:6:6:6:6",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 2,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "reverse",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 2
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 16
+        },
+        "baselineMs": 0.027202000000016824,
+        "generatedMs": 6.4339820000000145
+      },
+      {
+        "fault": "reverse_half",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 2,
+          "seed": 42,
+          "path": "1:2:1:5:5:6:3:4:5:5:5:7:6:6:6:6:6",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 2,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "reverse",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 2
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 16
+        },
+        "baselineMs": 0.08706200000000308,
+        "generatedMs": 13.869335000000007
+      },
+      {
+        "fault": "reverse_unknown",
+        "example": true,
+        "generated": {
+          "failed": true,
+          "trials": 3,
+          "seed": 42,
+          "path": "2:1:0:2:2:2:2:2:2:2:2:2:2",
+          "counterexample": [
+            {
+              "kind": "reverse",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 12
+        },
+        "baselineMs": 0.9990680000000225,
+        "generatedMs": 2.3873660000000427
+      },
+      {
+        "fault": "reverse_reversal",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 63,
+          "seed": 42,
+          "path": "62:4:3:4:3:7:7:7:9:12",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 1,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "reverse",
+              "id": 4,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 1
+            },
+            {
+              "kind": "reverse",
+              "id": 0,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 4
+            }
+          ],
+          "shrinks": 9
+        },
+        "baselineMs": 0.0382680000000164,
+        "generatedMs": 8.151550999999984
+      },
+      {
+        "fault": "reserve_rejected_id",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 3,
+          "seed": 42,
+          "path": "2:1:1:2:2:3:3:3:3:5:5:5",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 2,
+              "a": 0,
+              "b": 1,
+              "n": 0.5,
+              "ref": 0
+            },
+            {
+              "kind": "deposit",
+              "id": 2,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 11
+        },
+        "baselineMs": 0.0387590000000273,
+        "generatedMs": 3.855415999999991
+      },
+      {
+        "fault": "overdraw_reverse",
+        "example": false,
+        "generated": {
+          "failed": true,
+          "trials": 12,
+          "seed": 42,
+          "path": "11:6:5:6:9:8:11:3:10:10:10:9:9:9",
+          "counterexample": [
+            {
+              "kind": "deposit",
+              "id": 0,
+              "a": 1,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "transfer",
+              "id": 2,
+              "a": 1,
+              "b": 0,
+              "n": 1,
+              "ref": 0
+            },
+            {
+              "kind": "reverse",
+              "id": 1,
+              "a": 0,
+              "b": 1,
+              "n": 1,
+              "ref": 0
+            }
+          ],
+          "shrinks": 13
+        },
+        "baselineMs": 0.039499999999975444,
+        "generatedMs": 14.958929999999953
+      }
+    ],
+    {
+      "mode": "example",
+      "mutants": [
+        {
+          "id": "0",
+          "status": "Killed",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "location": {
+            "end": {
+              "column": 2,
+              "line": 8
+            },
+            "start": {
+              "column": 44,
+              "line": 1
+            }
+          }
+        },
+        {
+          "id": "1",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "2",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "3",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "(!Number.isInteger(amount) || amount < 1) && amount > 1000",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "4",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "5",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "!Number.isInteger(amount) && amount < 1",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "6",
+          "status": "Killed",
+          "mutatorName": "BooleanLiteral",
+          "replacement": "Number.isInteger(amount)",
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "7",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 35,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "8",
+          "status": "Survived",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount <= 1",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 35,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "9",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount >= 1",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 35,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "10",
+          "status": "Survived",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 47,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "11",
+          "status": "Survived",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount >= 1000",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 47,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "12",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount <= 1000",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 47,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "13",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "14",
+          "status": "Survived",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "15",
+          "status": "Survived",
+          "mutatorName": "LogicalOperator",
+          "replacement": "!Number.isInteger(balance) && balance < 0",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "16",
+          "status": "Killed",
+          "mutatorName": "BooleanLiteral",
+          "replacement": "Number.isInteger(balance)",
+          "location": {
+            "end": {
+              "column": 32,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "17",
+          "status": "Survived",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 36,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "18",
+          "status": "Survived",
+          "mutatorName": "EqualityOperator",
+          "replacement": "balance <= 0",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 36,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "19",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "balance >= 0",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 36,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "20",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "21",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "22",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "tier !== \"standard\" || tier !== \"premium\"",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "23",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 23,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "24",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "tier === \"standard\"",
+          "location": {
+            "end": {
+              "column": 23,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "25",
+          "status": "Killed",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "location": {
+            "end": {
+              "column": 23,
+              "line": 4
+            },
+            "start": {
+              "column": 13,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "26",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 27,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "27",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "tier === \"premium\"",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 27,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "28",
+          "status": "Killed",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 34,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "29",
+          "status": "Killed",
+          "mutatorName": "MethodExpression",
+          "replacement": "Math.max(10, Math.floor(amount * (tier === \"premium\" ? 2 : 5) / 100))",
+          "location": {
+            "end": {
+              "column": 70,
+              "line": 5
+            },
+            "start": {
+              "column": 12,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "30",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount * (tier === \"premium\" ? 2 : 5) * 100",
+          "location": {
+            "end": {
+              "column": 68,
+              "line": 5
+            },
+            "start": {
+              "column": 35,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "31",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount / (tier === \"premium\" ? 2 : 5)",
+          "location": {
+            "end": {
+              "column": 64,
+              "line": 5
+            },
+            "start": {
+              "column": 35,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "32",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 43,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "33",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 43,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "34",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "tier !== \"premium\"",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 43,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "35",
+          "status": "Killed",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 50,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "36",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "37",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "38",
+          "status": "Survived",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount + fee >= balance",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "39",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount + fee <= balance",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "40",
+          "status": "Survived",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount - fee",
+          "location": {
+            "end": {
+              "column": 16,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "41",
+          "status": "Killed",
+          "mutatorName": "ObjectLiteral",
+          "replacement": "{}",
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 7
+            },
+            "start": {
+              "column": 9,
+              "line": 7
+            }
+          }
+        },
+        {
+          "id": "42",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount - fee",
+          "location": {
+            "end": {
+              "column": 30,
+              "line": 7
+            },
+            "start": {
+              "column": 20,
+              "line": 7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "boundary",
+      "mutants": [
+        {
+          "id": "0",
+          "status": "Killed",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "location": {
+            "end": {
+              "column": 2,
+              "line": 8
+            },
+            "start": {
+              "column": 44,
+              "line": 1
+            }
+          }
+        },
+        {
+          "id": "1",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "2",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "3",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "(!Number.isInteger(amount) || amount < 1) && amount > 1000",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "4",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "5",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "!Number.isInteger(amount) && amount < 1",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "6",
+          "status": "Killed",
+          "mutatorName": "BooleanLiteral",
+          "replacement": "Number.isInteger(amount)",
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "7",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 35,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "8",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount <= 1",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 35,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "9",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount >= 1",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 35,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "10",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 47,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "11",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount >= 1000",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 47,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "12",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount <= 1000",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 47,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "13",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "14",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "15",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "!Number.isInteger(balance) && balance < 0",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "16",
+          "status": "Killed",
+          "mutatorName": "BooleanLiteral",
+          "replacement": "Number.isInteger(balance)",
+          "location": {
+            "end": {
+              "column": 32,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "17",
+          "status": "Survived",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 36,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "18",
+          "status": "Survived",
+          "mutatorName": "EqualityOperator",
+          "replacement": "balance <= 0",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 36,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "19",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "balance >= 0",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 36,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "20",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "21",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "22",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "tier !== \"standard\" || tier !== \"premium\"",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "23",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 23,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "24",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "tier === \"standard\"",
+          "location": {
+            "end": {
+              "column": 23,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "25",
+          "status": "Killed",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "location": {
+            "end": {
+              "column": 23,
+              "line": 4
+            },
+            "start": {
+              "column": 13,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "26",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 27,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "27",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "tier === \"premium\"",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 27,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "28",
+          "status": "Killed",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 34,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "29",
+          "status": "Killed",
+          "mutatorName": "MethodExpression",
+          "replacement": "Math.max(10, Math.floor(amount * (tier === \"premium\" ? 2 : 5) / 100))",
+          "location": {
+            "end": {
+              "column": 70,
+              "line": 5
+            },
+            "start": {
+              "column": 12,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "30",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount * (tier === \"premium\" ? 2 : 5) * 100",
+          "location": {
+            "end": {
+              "column": 68,
+              "line": 5
+            },
+            "start": {
+              "column": 35,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "31",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount / (tier === \"premium\" ? 2 : 5)",
+          "location": {
+            "end": {
+              "column": 64,
+              "line": 5
+            },
+            "start": {
+              "column": 35,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "32",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 43,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "33",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 43,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "34",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "tier !== \"premium\"",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 43,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "35",
+          "status": "Killed",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 50,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "36",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "37",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "38",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount + fee >= balance",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "39",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount + fee <= balance",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "40",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount - fee",
+          "location": {
+            "end": {
+              "column": 16,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "41",
+          "status": "Killed",
+          "mutatorName": "ObjectLiteral",
+          "replacement": "{}",
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 7
+            },
+            "start": {
+              "column": 9,
+              "line": 7
+            }
+          }
+        },
+        {
+          "id": "42",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount - fee",
+          "location": {
+            "end": {
+              "column": 30,
+              "line": 7
+            },
+            "start": {
+              "column": 20,
+              "line": 7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "property",
+      "mutants": [
+        {
+          "id": "0",
+          "status": "Killed",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "location": {
+            "end": {
+              "column": 2,
+              "line": 8
+            },
+            "start": {
+              "column": 44,
+              "line": 1
+            }
+          }
+        },
+        {
+          "id": "1",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "2",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "3",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "(!Number.isInteger(amount) || amount < 1) && amount > 1000",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "4",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "5",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "!Number.isInteger(amount) && amount < 1",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "6",
+          "status": "Killed",
+          "mutatorName": "BooleanLiteral",
+          "replacement": "Number.isInteger(amount)",
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 2
+            },
+            "start": {
+              "column": 6,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "7",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 35,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "8",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount <= 1",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 35,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "9",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount >= 1",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 2
+            },
+            "start": {
+              "column": 35,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "10",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 47,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "11",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount >= 1000",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 47,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "12",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount <= 1000",
+          "location": {
+            "end": {
+              "column": 58,
+              "line": 2
+            },
+            "start": {
+              "column": 47,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "13",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "14",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "15",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "!Number.isInteger(balance) && balance < 0",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "16",
+          "status": "Killed",
+          "mutatorName": "BooleanLiteral",
+          "replacement": "Number.isInteger(balance)",
+          "location": {
+            "end": {
+              "column": 32,
+              "line": 3
+            },
+            "start": {
+              "column": 6,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "17",
+          "status": "Survived",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 36,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "18",
+          "status": "Survived",
+          "mutatorName": "EqualityOperator",
+          "replacement": "balance <= 0",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 36,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "19",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "balance >= 0",
+          "location": {
+            "end": {
+              "column": 45,
+              "line": 3
+            },
+            "start": {
+              "column": 36,
+              "line": 3
+            }
+          }
+        },
+        {
+          "id": "20",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "21",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "22",
+          "status": "Killed",
+          "mutatorName": "LogicalOperator",
+          "replacement": "tier !== \"standard\" || tier !== \"premium\"",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "23",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 23,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "24",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "tier === \"standard\"",
+          "location": {
+            "end": {
+              "column": 23,
+              "line": 4
+            },
+            "start": {
+              "column": 6,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "25",
+          "status": "Killed",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "location": {
+            "end": {
+              "column": 23,
+              "line": 4
+            },
+            "start": {
+              "column": 13,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "26",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 27,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "27",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "tier === \"premium\"",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 27,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "28",
+          "status": "Killed",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 4
+            },
+            "start": {
+              "column": 34,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "29",
+          "status": "Killed",
+          "mutatorName": "MethodExpression",
+          "replacement": "Math.max(10, Math.floor(amount * (tier === \"premium\" ? 2 : 5) / 100))",
+          "location": {
+            "end": {
+              "column": 70,
+              "line": 5
+            },
+            "start": {
+              "column": 12,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "30",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount * (tier === \"premium\" ? 2 : 5) * 100",
+          "location": {
+            "end": {
+              "column": 68,
+              "line": 5
+            },
+            "start": {
+              "column": 35,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "31",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount / (tier === \"premium\" ? 2 : 5)",
+          "location": {
+            "end": {
+              "column": 64,
+              "line": 5
+            },
+            "start": {
+              "column": 35,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "32",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 43,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "33",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 43,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "34",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "tier !== \"premium\"",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 43,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "35",
+          "status": "Killed",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "location": {
+            "end": {
+              "column": 59,
+              "line": 5
+            },
+            "start": {
+              "column": 50,
+              "line": 5
+            }
+          }
+        },
+        {
+          "id": "36",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "37",
+          "status": "Killed",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "38",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount + fee >= balance",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "39",
+          "status": "Killed",
+          "mutatorName": "EqualityOperator",
+          "replacement": "amount + fee <= balance",
+          "location": {
+            "end": {
+              "column": 24,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "40",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount - fee",
+          "location": {
+            "end": {
+              "column": 16,
+              "line": 6
+            },
+            "start": {
+              "column": 6,
+              "line": 6
+            }
+          }
+        },
+        {
+          "id": "41",
+          "status": "Killed",
+          "mutatorName": "ObjectLiteral",
+          "replacement": "{}",
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 7
+            },
+            "start": {
+              "column": 9,
+              "line": 7
+            }
+          }
+        },
+        {
+          "id": "42",
+          "status": "Killed",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "amount - fee",
+          "location": {
+            "end": {
+              "column": 30,
+              "line": 7
+            },
+            "start": {
+              "column": 20,
+              "line": 7
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "selectedDiagnostics": []
+}

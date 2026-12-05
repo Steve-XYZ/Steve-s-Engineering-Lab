@@ -1,0 +1,848 @@
+{
+  "testedRevision": "967740f13175bbf982d2945c92c701d1eabeff0d",
+  "runId": 47534884485,
+  "jobCount": 5,
+  "experimentCount": 12,
+  "measuredArms": 17,
+  "allJobsPassed": true,
+  "results": {
+    "002": {
+      "id": "002",
+      "faults": 24,
+      "examples": 10,
+      "exampleDetected": 11,
+      "combinedDetected": 24,
+      "generatedDetected": 24,
+      "cleanFalsePositives": 0,
+      "seedList": [
+        42,
+        81,
+        113,
+        291
+      ],
+      "maxRunsPerFault": 2000,
+      "exampleMs": 3.929540000000003,
+      "generatedMs": 139.23213099999998,
+      "survivors": []
+    },
+    "003": {
+      "id": "003",
+      "heldoutFaults": 5,
+      "arms": [
+        {
+          "mode": "example",
+          "counts": {
+            "Killed": 34,
+            "Survived": 9
+          },
+          "mutants": 43,
+          "externalDetected": 0,
+          "external": [],
+          "ms": 7083.6457199999995
+        },
+        {
+          "mode": "boundary",
+          "counts": {
+            "Killed": 41,
+            "Survived": 2
+          },
+          "mutants": 43,
+          "externalDetected": 5,
+          "external": [
+            "rejectExact",
+            "roundUp",
+            "missingCap",
+            "acceptFractionalBalance",
+            "rejectUpperBoundary"
+          ],
+          "ms": 6771.552542999999
+        },
+        {
+          "mode": "property",
+          "counts": {
+            "Killed": 41,
+            "Survived": 2
+          },
+          "mutants": 43,
+          "externalDetected": 5,
+          "external": [
+            "rejectExact",
+            "roundUp",
+            "missingCap",
+            "acceptFractionalBalance",
+            "rejectUpperBoundary"
+          ],
+          "ms": 6975.981511000002
+        }
+      ]
+    },
+    "004": {
+      "id": "004",
+      "staticNegativeCases": 6,
+      "validRuntime": 3,
+      "invalidRuntime": 12,
+      "baselineRejected": 3,
+      "schemaRejected": 12,
+      "cleanFalsePositives": 0
+    },
+    "005": {
+      "id": "005",
+      "faults": 5,
+      "syntaxDetected": 0,
+      "rulesDetected": 5,
+      "cleanFalsePositives": 0,
+      "cases": [
+        {
+          "name": "clean",
+          "expected": null,
+          "observed": [],
+          "gateExit": 0
+        },
+        {
+          "name": "domain_infra",
+          "expected": "domain-isolation",
+          "observed": [
+            "domain-isolation"
+          ],
+          "gateExit": 1
+        },
+        {
+          "name": "domain_app",
+          "expected": "domain-isolation",
+          "observed": [
+            "domain-isolation",
+            "no-cycle"
+          ],
+          "gateExit": 2
+        },
+        {
+          "name": "app_infra",
+          "expected": "app-port",
+          "observed": [
+            "app-port"
+          ],
+          "gateExit": 1
+        },
+        {
+          "name": "cycle",
+          "expected": "no-cycle",
+          "observed": [
+            "no-cycle"
+          ],
+          "gateExit": 1
+        },
+        {
+          "name": "missing",
+          "expected": "resolved",
+          "observed": [
+            "resolved"
+          ],
+          "gateExit": 1
+        }
+      ]
+    },
+    "006": {
+      "id": "006",
+      "sdk": "1.29.0",
+      "requests": 24,
+      "injectedFailures": 16,
+      "rootLogAttributed": 0,
+      "traceAttributed": 16,
+      "cleanFalsePositives": 0,
+      "spans": 96,
+      "logRecords": 24
+    },
+    "007-python": {
+      "id": "007-python",
+      "events": 10000,
+      "accounts": 128,
+      "samplesNs": {
+        "scan": [
+          14907962,
+          15112100,
+          15135956,
+          14968754,
+          14920752,
+          14871097,
+          16605700,
+          22929749,
+          23293166
+        ],
+        "indexed": [
+          306501,
+          300973,
+          306662,
+          299982,
+          305140,
+          309416,
+          468176,
+          443528,
+          451680
+        ]
+      },
+      "medianNs": {
+        "scan": 15112100,
+        "indexed": 306662
+      },
+      "correctness": true
+    },
+    "007-bdn": {
+      "id": "007-bdn",
+      "accounts": 128,
+      "events": 10000,
+      "correctness": true,
+      "rows": [
+        {
+          "method": "Scan",
+          "meanNs": 488227.50016276044,
+          "stddevNs": 1159.0826462227037
+        },
+        {
+          "method": "Indexed",
+          "meanNs": 5629.929318745931,
+          "stddevNs": 63.587698860592006
+        }
+      ]
+    },
+    "008-sqlite": {
+      "id": "008-sqlite",
+      "faults": 7,
+      "smokeDetected": 1,
+      "contractDetected": 7,
+      "cleanFalsePositives": 0,
+      "cases": [
+        {
+          "case": "clean",
+          "clean": true,
+          "smokePassed": true,
+          "contractPassed": true,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": true
+        },
+        {
+          "case": "additive",
+          "clean": true,
+          "smokePassed": true,
+          "contractPassed": true,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": true
+        },
+        {
+          "case": "rescale",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": false,
+          "schemaErrors": [],
+          "semanticPassed": false
+        },
+        {
+          "case": "wrong_currency",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'USD' was expected"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "rename_column",
+          "clean": false,
+          "smokePassed": false,
+          "contractPassed": false,
+          "oldQueryPassed": false,
+          "schemaErrors": [
+            "'id' is a required property",
+            "'balanceMinor' is a required property",
+            "'currency' is a required property"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "rename_field",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'balanceMinor' is a required property"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "amount_string",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'1250' is not of type 'integer'"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "wrong_amount",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": false
+        },
+        {
+          "case": "negative_amount",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "-1 is less than the minimum of 0"
+          ],
+          "semanticPassed": false
+        }
+      ]
+    },
+    "008-postgres": {
+      "id": "008-postgres",
+      "faults": 7,
+      "smokeDetected": 1,
+      "contractDetected": 7,
+      "cleanFalsePositives": 0,
+      "cases": [
+        {
+          "case": "clean",
+          "clean": true,
+          "smokePassed": true,
+          "contractPassed": true,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": true
+        },
+        {
+          "case": "additive",
+          "clean": true,
+          "smokePassed": true,
+          "contractPassed": true,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": true
+        },
+        {
+          "case": "rescale",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": false,
+          "schemaErrors": [],
+          "semanticPassed": false
+        },
+        {
+          "case": "wrong_currency",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'USD' was expected"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "rename_column",
+          "clean": false,
+          "smokePassed": false,
+          "contractPassed": false,
+          "oldQueryPassed": false,
+          "schemaErrors": [
+            "'id' is a required property",
+            "'balanceMinor' is a required property",
+            "'currency' is a required property"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "rename_field",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'balanceMinor' is a required property"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "amount_string",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'1250' is not of type 'integer'"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "wrong_amount",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": false
+        },
+        {
+          "case": "negative_amount",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "-1 is less than the minimum of 0"
+          ],
+          "semanticPassed": false
+        }
+      ]
+    },
+    "009-model": {
+      "id": "009-model",
+      "schedules": 6,
+      "unsafeFailures": 4,
+      "safeFailures": 0,
+      "firstCounterexample": "ABAB",
+      "faultyOutcome": [
+        -4,
+        2
+      ]
+    },
+    "009-coyote": {
+      "id": "009-coyote",
+      "maxIterations": 200,
+      "seed": 42,
+      "rows": [
+        {
+          "unsafeCode": false,
+          "bugs": 0,
+          "messages": []
+        },
+        {
+          "unsafeCode": true,
+          "bugs": 1,
+          "messages": [
+            "LEDGER_OVERSOLD: balance=-4, accepted=2"
+          ]
+        }
+      ]
+    },
+    "010-model": {
+      "id": "010-model",
+      "correct": {
+        "visited": 16,
+        "edges": 24,
+        "counterexample": null
+      },
+      "faulty": {
+        "visited": 14,
+        "edges": 18,
+        "counterexample": [
+          "reserve(1)",
+          "settle(1)",
+          "settle(1)"
+        ],
+        "state": [
+          1,
+          2,
+          [
+            "settled",
+            "new"
+          ]
+        ]
+      }
+    },
+    "010-tlc": {
+      "id": "010-tlc",
+      "version": "1.7.4",
+      "jarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "rows": [
+        {
+          "case": "Good",
+          "exit": 0,
+          "generated": 25,
+          "distinct": 16,
+          "invariantViolated": false
+        },
+        {
+          "case": "Bad",
+          "exit": 12,
+          "generated": 10,
+          "distinct": 9,
+          "invariantViolated": true
+        }
+      ]
+    },
+    "011": {
+      "id": "011",
+      "seeds": 200,
+      "faultSteps": 60,
+      "naiveFailures": 198,
+      "idempotentFailures": 0,
+      "allCompleted": true,
+      "expectedAmount": 15,
+      "firstReplayableFailure": {
+        "seed": 0,
+        "violation": {
+          "step": 65,
+          "trace": [
+            [
+              "ack",
+              6890
+            ],
+            [
+              "send",
+              4242
+            ],
+            [
+              "crash",
+              7961
+            ],
+            [
+              "ack",
+              4969
+            ],
+            [
+              "drop_ack",
+              5866
+            ],
+            [
+              "deliver",
+              8268
+            ],
+            [
+              "deliver",
+              4617
+            ],
+            [
+              "deliver",
+              1553
+            ],
+            [
+              "duplicate",
+              8725
+            ],
+            [
+              "deliver",
+              5081
+            ],
+            [
+              "send",
+              1208
+            ],
+            [
+              "drop_request",
+              7735
+            ],
+            [
+              "crash",
+              1649
+            ],
+            [
+              "drop_request",
+              7113
+            ],
+            [
+              "drop_request",
+              3350
+            ],
+            [
+              "crash",
+              7815
+            ],
+            [
+              "drop_ack",
+              8541
+            ],
+            [
+              "duplicate",
+              1020
+            ],
+            [
+              "crash",
+              230
+            ],
+            [
+              "send",
+              6534
+            ],
+            [
+              "send",
+              8086
+            ],
+            [
+              "drop_request",
+              3996
+            ],
+            [
+              "drop_request",
+              1031
+            ],
+            [
+              "deliver",
+              9298
+            ],
+            [
+              "deliver",
+              3909
+            ],
+            [
+              "deliver",
+              8896
+            ],
+            [
+              "drop_ack",
+              1494
+            ],
+            [
+              "send",
+              5243
+            ],
+            [
+              "crash",
+              8016
+            ],
+            [
+              "send",
+              4938
+            ],
+            [
+              "crash",
+              4769
+            ],
+            [
+              "send",
+              8969
+            ],
+            [
+              "drop_request",
+              8852
+            ],
+            [
+              "deliver",
+              9882
+            ],
+            [
+              "crash",
+              9627
+            ],
+            [
+              "duplicate",
+              7290
+            ],
+            [
+              "send",
+              9769
+            ],
+            [
+              "ack",
+              5194
+            ],
+            [
+              "deliver",
+              4756
+            ],
+            [
+              "deliver",
+              3102
+            ],
+            [
+              "deliver",
+              540
+            ],
+            [
+              "duplicate",
+              7807
+            ],
+            [
+              "send",
+              1471
+            ],
+            [
+              "deliver",
+              2450
+            ],
+            [
+              "send",
+              1314
+            ],
+            [
+              "crash",
+              6410
+            ],
+            [
+              "crash",
+              4515
+            ],
+            [
+              "crash",
+              3858
+            ],
+            [
+              "deliver",
+              9663
+            ],
+            [
+              "ack",
+              9497
+            ],
+            [
+              "duplicate",
+              7382
+            ],
+            [
+              "drop_ack",
+              5855
+            ],
+            [
+              "send",
+              5313
+            ],
+            [
+              "send",
+              7969
+            ],
+            [
+              "drop_request",
+              3119
+            ],
+            [
+              "deliver",
+              265
+            ],
+            [
+              "duplicate",
+              1919
+            ],
+            [
+              "deliver",
+              6095
+            ],
+            [
+              "deliver",
+              5448
+            ],
+            [
+              "ack",
+              1018
+            ],
+            [
+              "send",
+              0
+            ],
+            [
+              "deliver",
+              0
+            ],
+            [
+              "ack",
+              0
+            ],
+            [
+              "send",
+              0
+            ],
+            [
+              "deliver",
+              0
+            ]
+          ],
+          "charges": {
+            "0": 1,
+            "1": 2,
+            "3": 1,
+            "4": 1
+          }
+        },
+        "finalAmount": 22
+      }
+    },
+    "012-bounded": {
+      "id": "012-bounded",
+      "examples": 1616,
+      "cleanFailures": 0,
+      "faultDetectedByBoundedTests": false,
+      "outsideBoundCounterexample": {
+        "total": 1001,
+        "count": 2,
+        "actual": [
+          500,
+          0
+        ]
+      }
+    },
+    "012-dafny": {
+      "id": "012-dafny",
+      "version": "4.9.1+452c307284e1511e5c2d10b9615f4c9c15f010e2",
+      "rows": [
+        {
+          "file": "Good.dfy",
+          "exit": 0,
+          "verified": 2,
+          "errors": 0
+        },
+        {
+          "file": "Bad.dfy",
+          "exit": 4,
+          "verified": 0,
+          "errors": 2
+        }
+      ]
+    },
+    "013": {
+      "id": "013",
+      "plans": 9,
+      "crashPoints": 7,
+      "naiveFailures": 3,
+      "safeFailures": 0,
+      "naiveFailedPlans": [
+        {
+          "points": [
+            "after_provider_commit"
+          ],
+          "charges": 2,
+          "total": 74,
+          "safe": false,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_local_charge_commit"
+          ],
+          "charges": 2,
+          "total": 74,
+          "safe": false,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_provider_commit",
+            "after_provider_commit",
+            "after_provider_commit"
+          ],
+          "charges": 4,
+          "total": 148,
+          "safe": false,
+          "state": "done"
+        }
+      ],
+      "expectedCharge": 37
+    }
+  },
+  "initialRun": {
+    "id": 47534685919,
+    "head": "27a943806b412579bf7ee4d9418c4f8287e5f501",
+    "failure": "005 incorrectly expected JSON reporter exit code 1; fixed by using error reporter for gate"
+  }
+}

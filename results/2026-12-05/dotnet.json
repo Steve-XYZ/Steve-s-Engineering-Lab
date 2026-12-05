@@ -1,0 +1,53 @@
+{
+  "testedRevision": "967740f13175bbf982d2945c92c701d1eabeff0d",
+  "runId": 47534884485,
+  "jobId": 145719991131,
+  "job": "dotnet",
+  "conclusion": "success",
+  "measurements": [
+    {
+      "id": "007-bdn",
+      "accounts": 128,
+      "events": 10000,
+      "correctness": true,
+      "rows": [
+        {
+          "method": "Scan",
+          "meanNs": 488227.50016276044,
+          "stddevNs": 1159.0826462227037
+        },
+        {
+          "method": "Indexed",
+          "meanNs": 5629.929318745931,
+          "stddevNs": 63.587698860592006
+        }
+      ]
+    },
+    {
+      "id": "009-coyote",
+      "maxIterations": 200,
+      "seed": 42,
+      "rows": [
+        {
+          "unsafeCode": false,
+          "bugs": 0,
+          "messages": []
+        },
+        {
+          "unsafeCode": true,
+          "bugs": 1,
+          "messages": [
+            "LEDGER_OVERSOLD: balance=-4, accepted=2"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "selectedDiagnostics": [
+    "2026-12-05T15:13:44.7710576Z | Method  | Mean       | Error     | StdDev    | Ratio | Allocated | Alloc Ratio |",
+    "2026-12-05T15:13:44.7711942Z | Scan    | 488.228 us | 21.146 us | 1.1591 us |  1.00 |     537 B |        1.00 |",
+    "2026-12-05T15:13:44.7712741Z | Indexed |   5.630 us |  1.160 us | 0.0636 us |  0.01 |     536 B |        1.00 |",
+    "2026-12-05T15:13:52.3914427Z LEDGER_OVERSOLD: balance=-4, accepted=2"
+  ]
+}

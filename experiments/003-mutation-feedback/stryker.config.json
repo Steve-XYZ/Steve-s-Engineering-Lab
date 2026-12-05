@@ -1,0 +1,25 @@
+{
+  "mutate": [
+    "fee.mjs"
+  ],
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "node --test test.mjs"
+  },
+  "coverageAnalysis": "off",
+  "concurrency": 1,
+  "timeoutMS": 5000,
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/mutation.json"
+  },
+  "thresholds": {
+    "high": 80,
+    "low": 60,
+    "break": 0
+  },
+  "allowConsoleColors": false
+}

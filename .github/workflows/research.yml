@@ -1,0 +1,141 @@
+name: research-experiments
+on:
+  push:
+    branches: [main, 'research/**']
+    paths:
+      - 'experiments/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'requirements-lab.txt'
+      - '.github/workflows/research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned direct dependencies
+        run: |
+          node --version
+          npm install --ignore-scripts --no-audit --no-fund
+          npm ls --depth=0
+      - name: 002 property tests
+        run: node experiments/002-property-tests/run.mjs
+      - name: 003 mutation feedback
+        if: always()
+        run: node experiments/003-mutation-feedback/run.mjs
+      - name: 004 typed domain
+        if: always()
+        run: |
+          npx --no-install tsc --noEmit --strict --exactOptionalPropertyTypes --target es2022 --module nodenext --skipLibCheck experiments/004-typed-domain/domain.ts
+          node --experimental-strip-types experiments/004-typed-domain/domain.ts
+      - name: 005 architecture rules
+        if: always()
+        run: node experiments/005-architecture-fitness/run.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: javascript-evidence
+          path: |
+            package-lock.json
+            experiments/003-mutation-feedback/reports/
+          retention-days: 14
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install trace and schema dependencies
+        run: python -m pip install opentelemetry-sdk==1.29.0 jsonschema==4.23.0
+      - name: 006 OpenTelemetry
+        run: python experiments/006-observability/run.py
+      - name: 007 portable benchmark
+        if: always()
+        run: python experiments/007-performance/run.py
+      - name: 008 SQLite contracts
+        if: always()
+        run: python experiments/008-contract-verification/run.py --db sqlite
+      - name: 009 schedule enumeration
+        if: always()
+        run: python experiments/009-concurrency/run.py
+      - name: 010 bounded state exploration
+        if: always()
+        run: python experiments/010-state-model/run.py
+      - name: 011 deterministic simulation
+        if: always()
+        run: python experiments/011-fault-simulation/run.py
+      - name: 012 bounded allocation tests
+        if: always()
+        run: python experiments/012-verified-allocation/run.py
+      - name: 013 subprocess recovery
+        if: always()
+        run: python experiments/013-durable-workflow/run.py
+  dotnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      DOTNET_ROLL_FORWARD: Major
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: 007 BenchmarkDotNet
+        run: dotnet run -c Release --project experiments/007-performance/Bench.csproj
+      - name: 009 Coyote
+        if: always()
+        run: |
+          dotnet tool install --tool-path "$RUNNER_TEMP/coyote" Microsoft.Coyote.CLI --version 1.7.11
+          dotnet build -c Release experiments/009-concurrency/Race.csproj
+          "$RUNNER_TEMP/coyote/coyote" rewrite experiments/009-concurrency/bin/Release/net8.0/Race.dll
+          dotnet experiments/009-concurrency/bin/Release/net8.0/Race.dll
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dotnet-evidence
+          path: BenchmarkDotNet.Artifacts/
+          retention-days: 14
+          if-no-files-found: ignore
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install disposable database dependencies
+        run: python -m pip install 'testcontainers[postgres]==4.7.0' psycopg2-binary==2.9.10 jsonschema==4.23.0
+      - name: 008 PostgreSQL contracts through Testcontainers
+        run: python experiments/008-contract-verification/run.py --db postgres
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 010 TLC
+        run: |
+          curl --fail --location --max-time 90 https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar -o "$RUNNER_TEMP/tla2tools.jar"
+          python experiments/010-state-model/tlc.py "$RUNNER_TEMP/tla2tools.jar"
+      - name: 012 Dafny
+        if: always()
+        run: |
+          curl --fail --location --max-time 120 https://github.com/dafny-lang/dafny/releases/download/v4.9.1/dafny-4.9.1-x64-ubuntu-20.04.zip -o "$RUNNER_TEMP/dafny.zip"
+          unzip -q "$RUNNER_TEMP/dafny.zip" -d "$RUNNER_TEMP"
+          python experiments/012-verified-allocation/verify.py "$RUNNER_TEMP/dafny/dafny"

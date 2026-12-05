@@ -1,0 +1,59 @@
+{
+  "testedRevision": "967740f13175bbf982d2945c92c701d1eabeff0d",
+  "runId": 47534884485,
+  "jobId": 145719991245,
+  "job": "formal",
+  "conclusion": "success",
+  "measurements": [
+    {
+      "id": "010-tlc",
+      "version": "1.7.4",
+      "jarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "rows": [
+        {
+          "case": "Good",
+          "exit": 0,
+          "generated": 25,
+          "distinct": 16,
+          "invariantViolated": false
+        },
+        {
+          "case": "Bad",
+          "exit": 12,
+          "generated": 10,
+          "distinct": 9,
+          "invariantViolated": true
+        }
+      ]
+    },
+    {
+      "id": "012-dafny",
+      "version": "4.9.1+452c307284e1511e5c2d10b9615f4c9c15f010e2",
+      "rows": [
+        {
+          "file": "Good.dfy",
+          "exit": 0,
+          "verified": 2,
+          "errors": 0
+        },
+        {
+          "file": "Bad.dfy",
+          "exit": 4,
+          "verified": 0,
+          "errors": 2
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "selectedDiagnostics": [
+    "2026-12-05T15:13:11.2635589Z Model checking completed. No error has been found.",
+    "2026-12-05T15:13:11.2638163Z 25 states generated, 16 distinct states found, 0 states left on queue.",
+    "2026-12-05T15:13:11.2648583Z Error: Invariant Conservation is violated.",
+    "2026-12-05T15:13:11.2652305Z 10 states generated, 9 distinct states found, 4 states left on queue.",
+    "2026-12-05T15:13:15.7216536Z Dafny program verifier finished with 2 verified, 0 errors",
+    "2026-12-05T15:13:15.7230092Z Bad.dfy(5,0): Error: a postcondition could not be proved on this return path",
+    "2026-12-05T15:13:15.7233852Z Bad.dfy(17,0): Error: a postcondition could not be proved on this return path",
+    "2026-12-05T15:13:15.7237841Z Dafny program verifier finished with 0 verified, 2 errors"
+  ]
+}

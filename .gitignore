@@ -8,3 +8,10 @@ node_modules/
 artifacts/
 *.log
 .DS_Store
+.stryker-tmp/
+reports/
+bin/
+obj/
+BenchmarkDotNet.Artifacts/
+states/
+CoyoteOutput/
