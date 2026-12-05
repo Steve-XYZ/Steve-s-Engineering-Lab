@@ -146,7 +146,7 @@ def provider(mode):
 
 def verify_one(path,base,counts,interaction_count):
     before=counts.copy()
-    verifier=(Verifier(PROVIDER)
+    verifier=(Verifier(PROVIDER,host="127.0.0.1")
         .add_source(path)
         .add_transport(url=base)
         .state_handler(base+"/_pact/state",body=True))

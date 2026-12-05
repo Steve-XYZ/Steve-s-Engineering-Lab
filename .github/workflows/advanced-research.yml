@@ -80,7 +80,7 @@ jobs:
           path: experiments/016-pact-api-evolution/artifacts/
           retention-days: 30
   aspire:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

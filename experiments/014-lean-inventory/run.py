@@ -36,7 +36,18 @@ with tempfile.TemporaryDirectory() as d:
         assert bad.returncode != 0
         assert "omega could not prove" in diagnostics or "unsolved goals" in diagnostics or "type mismatch" in diagnostics, diagnostics
         assert "unexpected token" not in diagnostics and "unknown identifier" not in diagnostics
-        rows.append({"fault":name,"proofRejected":True,"diagnostics":diagnostics[:4000]})
+        # A failed tactic is not by itself evidence that the theorem is false.
+        # Compile an explicit, decidable witness against each mutated function.
+        examples = {
+            "duplicate_cancel": "example : total (step ⟨2, 3, 0⟩ (.cancel 2)) ≠ 5 := by decide",
+            "lost_shipping": "example : total (step ⟨2, 3, 0⟩ (.ship 2)) ≠ 5 := by decide",
+            "unguarded_reserve": "example : total (step ⟨3, 0, 0⟩ (.reserve 5)) ≠ 3 := by decide",
+        }
+        witness = Path(d) / (name + "_witness.lean")
+        witness.write_text(path.read_text().split("theorem step_conservation")[0] + examples[name] + "\nend Inventory\n")
+        proof = check(witness)
+        assert proof.returncode == 0, proof.stdout + proof.stderr
+        rows.append({"fault":name,"proofRejected":True,"concreteWitness":examples[name],"diagnostics":diagnostics[:4000]})
 print("RESULT "+json.dumps({"id":"014","lean":subprocess.check_output(["lean","--version"],text=True).strip(),
     "cleanProofs":5,"mutantsRejected":len(rows),"rows":rows,"axiomReport":clean.stdout}))
 

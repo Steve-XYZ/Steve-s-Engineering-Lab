@@ -32,7 +32,8 @@ theorem admin_frame (s : State) (a : Nat) (r : Request) (t u : Nat)
 
 theorem user_frame (s : State) (p : Principal) (r : Request) (t u : Nat)
     (h : u ≠ r.user) : apply s p r t u = s t u := by
-  simp [apply, h]
+  unfold apply
+  split <;> simp [h]
 
 theorem member_noop (s : State) (a : Nat) (r : Request) :
     apply s (.member a) r = s := by

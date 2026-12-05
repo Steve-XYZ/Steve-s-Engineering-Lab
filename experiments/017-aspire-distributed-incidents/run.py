@@ -30,8 +30,9 @@ def ident(value):
     if not value:
         return ""
     if len(value) in (16,32) and all(c in "0123456789abcdefABCDEF" for c in value):
-        return value.lower()
-    return base64.b64decode(value).hex()
+        return value.lower() if int(value,16) else ""
+    decoded=base64.b64decode(value)
+    return decoded.hex() if any(decoded) else ""
 
 def decode(payload,kind):
     key,scope,item={"spans":("resourceSpans","scopeSpans","spans"),
