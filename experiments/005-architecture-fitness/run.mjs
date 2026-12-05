@@ -38,9 +38,15 @@ for(const [name,changes,rule] of cases) {
   const p=spawnSync(bin,["--config","config.cjs","--output-type","json","src"],{cwd:dir,encoding:"utf8",maxBuffer:1024*1024});
   const j=JSON.parse(p.stdout);
   const names=j.summary.violations.map(x=>x.rule.name);
-  if(rule) {assert(names.includes(rule),name+" expected "+rule);assert.equal(p.status,1);}
-  else {assert.equal(p.status,0);assert.equal(names.length,0);}
-  result.push({name,expected:rule,observed:names});
+  // JSON is an evidence reporter, not a build gate. The err reporter returns
+  // the number of errors; a case can violate more than one rule.
+  assert.equal(p.status,0,"JSON report failed");
+  const gate=spawnSync(bin,["--config","config.cjs","--output-type","err","src"],{cwd:dir,encoding:"utf8",maxBuffer:1024*1024});
+  const errors=j.summary.violations.filter(v=>v.rule.severity==="error").length;
+  assert.equal(gate.status,Math.min(errors,255),gate.stdout+" "+gate.stderr);
+  if(rule) {assert(names.includes(rule),name+" expected "+rule);assert(errors>0);}
+  else {assert.equal(errors,0);assert.equal(names.length,0);}
+  result.push({name,expected:rule,observed:names,gateExit:gate.status});
  } finally {rmSync(dir,{recursive:true,force:true});}
 }
 console.log("RESULT "+JSON.stringify({id:"005",faults:cases.length-1,syntaxDetected:0,rulesDetected:result.filter(r=>r.expected&&r.observed.includes(r.expected)).length,cleanFalsePositives:0,cases:result}));
