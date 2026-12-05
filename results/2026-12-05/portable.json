@@ -1,0 +1,780 @@
+{
+  "testedRevision": "967740f13175bbf982d2945c92c701d1eabeff0d",
+  "runId": 47534884485,
+  "jobId": 145719991228,
+  "job": "portable",
+  "conclusion": "success",
+  "measurements": [
+    {
+      "id": "006",
+      "sdk": "1.29.0",
+      "requests": 24,
+      "injectedFailures": 16,
+      "rootLogAttributed": 0,
+      "traceAttributed": 16,
+      "cleanFalsePositives": 0,
+      "spans": 96,
+      "logRecords": 24
+    },
+    {
+      "id": "007-python",
+      "events": 10000,
+      "accounts": 128,
+      "samplesNs": {
+        "scan": [
+          14907962,
+          15112100,
+          15135956,
+          14968754,
+          14920752,
+          14871097,
+          16605700,
+          22929749,
+          23293166
+        ],
+        "indexed": [
+          306501,
+          300973,
+          306662,
+          299982,
+          305140,
+          309416,
+          468176,
+          443528,
+          451680
+        ]
+      },
+      "medianNs": {
+        "scan": 15112100,
+        "indexed": 306662
+      },
+      "correctness": true
+    },
+    {
+      "id": "008-sqlite",
+      "faults": 7,
+      "smokeDetected": 1,
+      "contractDetected": 7,
+      "cleanFalsePositives": 0,
+      "cases": [
+        {
+          "case": "clean",
+          "clean": true,
+          "smokePassed": true,
+          "contractPassed": true,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": true
+        },
+        {
+          "case": "additive",
+          "clean": true,
+          "smokePassed": true,
+          "contractPassed": true,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": true
+        },
+        {
+          "case": "rescale",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": false,
+          "schemaErrors": [],
+          "semanticPassed": false
+        },
+        {
+          "case": "wrong_currency",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'USD' was expected"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "rename_column",
+          "clean": false,
+          "smokePassed": false,
+          "contractPassed": false,
+          "oldQueryPassed": false,
+          "schemaErrors": [
+            "'id' is a required property",
+            "'balanceMinor' is a required property",
+            "'currency' is a required property"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "rename_field",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'balanceMinor' is a required property"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "amount_string",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "'1250' is not of type 'integer'"
+          ],
+          "semanticPassed": false
+        },
+        {
+          "case": "wrong_amount",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [],
+          "semanticPassed": false
+        },
+        {
+          "case": "negative_amount",
+          "clean": false,
+          "smokePassed": true,
+          "contractPassed": false,
+          "oldQueryPassed": true,
+          "schemaErrors": [
+            "-1 is less than the minimum of 0"
+          ],
+          "semanticPassed": false
+        }
+      ]
+    },
+    {
+      "id": "009-model",
+      "schedules": 6,
+      "unsafeFailures": 4,
+      "safeFailures": 0,
+      "firstCounterexample": "ABAB",
+      "faultyOutcome": [
+        -4,
+        2
+      ]
+    },
+    {
+      "id": "010-model",
+      "correct": {
+        "visited": 16,
+        "edges": 24,
+        "counterexample": null
+      },
+      "faulty": {
+        "visited": 14,
+        "edges": 18,
+        "counterexample": [
+          "reserve(1)",
+          "settle(1)",
+          "settle(1)"
+        ],
+        "state": [
+          1,
+          2,
+          [
+            "settled",
+            "new"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "011",
+      "seeds": 200,
+      "faultSteps": 60,
+      "naiveFailures": 198,
+      "idempotentFailures": 0,
+      "allCompleted": true,
+      "expectedAmount": 15,
+      "firstReplayableFailure": {
+        "seed": 0,
+        "violation": {
+          "step": 65,
+          "trace": [
+            [
+              "ack",
+              6890
+            ],
+            [
+              "send",
+              4242
+            ],
+            [
+              "crash",
+              7961
+            ],
+            [
+              "ack",
+              4969
+            ],
+            [
+              "drop_ack",
+              5866
+            ],
+            [
+              "deliver",
+              8268
+            ],
+            [
+              "deliver",
+              4617
+            ],
+            [
+              "deliver",
+              1553
+            ],
+            [
+              "duplicate",
+              8725
+            ],
+            [
+              "deliver",
+              5081
+            ],
+            [
+              "send",
+              1208
+            ],
+            [
+              "drop_request",
+              7735
+            ],
+            [
+              "crash",
+              1649
+            ],
+            [
+              "drop_request",
+              7113
+            ],
+            [
+              "drop_request",
+              3350
+            ],
+            [
+              "crash",
+              7815
+            ],
+            [
+              "drop_ack",
+              8541
+            ],
+            [
+              "duplicate",
+              1020
+            ],
+            [
+              "crash",
+              230
+            ],
+            [
+              "send",
+              6534
+            ],
+            [
+              "send",
+              8086
+            ],
+            [
+              "drop_request",
+              3996
+            ],
+            [
+              "drop_request",
+              1031
+            ],
+            [
+              "deliver",
+              9298
+            ],
+            [
+              "deliver",
+              3909
+            ],
+            [
+              "deliver",
+              8896
+            ],
+            [
+              "drop_ack",
+              1494
+            ],
+            [
+              "send",
+              5243
+            ],
+            [
+              "crash",
+              8016
+            ],
+            [
+              "send",
+              4938
+            ],
+            [
+              "crash",
+              4769
+            ],
+            [
+              "send",
+              8969
+            ],
+            [
+              "drop_request",
+              8852
+            ],
+            [
+              "deliver",
+              9882
+            ],
+            [
+              "crash",
+              9627
+            ],
+            [
+              "duplicate",
+              7290
+            ],
+            [
+              "send",
+              9769
+            ],
+            [
+              "ack",
+              5194
+            ],
+            [
+              "deliver",
+              4756
+            ],
+            [
+              "deliver",
+              3102
+            ],
+            [
+              "deliver",
+              540
+            ],
+            [
+              "duplicate",
+              7807
+            ],
+            [
+              "send",
+              1471
+            ],
+            [
+              "deliver",
+              2450
+            ],
+            [
+              "send",
+              1314
+            ],
+            [
+              "crash",
+              6410
+            ],
+            [
+              "crash",
+              4515
+            ],
+            [
+              "crash",
+              3858
+            ],
+            [
+              "deliver",
+              9663
+            ],
+            [
+              "ack",
+              9497
+            ],
+            [
+              "duplicate",
+              7382
+            ],
+            [
+              "drop_ack",
+              5855
+            ],
+            [
+              "send",
+              5313
+            ],
+            [
+              "send",
+              7969
+            ],
+            [
+              "drop_request",
+              3119
+            ],
+            [
+              "deliver",
+              265
+            ],
+            [
+              "duplicate",
+              1919
+            ],
+            [
+              "deliver",
+              6095
+            ],
+            [
+              "deliver",
+              5448
+            ],
+            [
+              "ack",
+              1018
+            ],
+            [
+              "send",
+              0
+            ],
+            [
+              "deliver",
+              0
+            ],
+            [
+              "ack",
+              0
+            ],
+            [
+              "send",
+              0
+            ],
+            [
+              "deliver",
+              0
+            ]
+          ],
+          "charges": {
+            "0": 1,
+            "1": 2,
+            "3": 1,
+            "4": 1
+          }
+        },
+        "finalAmount": 22
+      }
+    },
+    {
+      "id": "012-bounded",
+      "examples": 1616,
+      "cleanFailures": 0,
+      "faultDetectedByBoundedTests": false,
+      "outsideBoundCounterexample": {
+        "total": 1001,
+        "count": 2,
+        "actual": [
+          500,
+          0
+        ]
+      }
+    },
+    {
+      "id": "013",
+      "plans": 9,
+      "crashPoints": 7,
+      "naiveFailures": 3,
+      "safeFailures": 0,
+      "naiveFailedPlans": [
+        {
+          "points": [
+            "after_provider_commit"
+          ],
+          "charges": 2,
+          "total": 74,
+          "safe": false,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_local_charge_commit"
+          ],
+          "charges": 2,
+          "total": 74,
+          "safe": false,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_provider_commit",
+            "after_provider_commit",
+            "after_provider_commit"
+          ],
+          "charges": 4,
+          "total": 148,
+          "safe": false,
+          "state": "done"
+        }
+      ],
+      "expectedCharge": 37
+    }
+  ],
+  "evidence": [
+    {
+      "expected": {
+        "request-0": "auth",
+        "request-1": "wallet",
+        "request-10": "db",
+        "request-11": "provider",
+        "request-12": "auth",
+        "request-13": "wallet",
+        "request-14": "db",
+        "request-15": "provider",
+        "request-16": null,
+        "request-17": null,
+        "request-18": null,
+        "request-19": null,
+        "request-2": "db",
+        "request-20": null,
+        "request-21": null,
+        "request-22": null,
+        "request-23": null,
+        "request-3": "provider",
+        "request-4": "auth",
+        "request-5": "wallet",
+        "request-6": "db",
+        "request-7": "provider",
+        "request-8": "auth",
+        "request-9": "wallet"
+      },
+      "root_log": {
+        "request-0": "failed",
+        "request-1": "failed",
+        "request-10": "failed",
+        "request-11": "failed",
+        "request-12": "failed",
+        "request-13": "failed",
+        "request-14": "failed",
+        "request-15": "failed",
+        "request-16": "ok",
+        "request-17": "ok",
+        "request-18": "ok",
+        "request-19": "ok",
+        "request-2": "failed",
+        "request-20": "ok",
+        "request-21": "ok",
+        "request-22": "ok",
+        "request-23": "ok",
+        "request-3": "failed",
+        "request-4": "failed",
+        "request-5": "failed",
+        "request-6": "failed",
+        "request-7": "failed",
+        "request-8": "failed",
+        "request-9": "failed"
+      },
+      "trace_diagnosis": {
+        "request-0": "auth",
+        "request-1": "wallet",
+        "request-10": "db",
+        "request-11": "provider",
+        "request-12": "auth",
+        "request-13": "wallet",
+        "request-14": "db",
+        "request-15": "provider",
+        "request-16": null,
+        "request-17": null,
+        "request-18": null,
+        "request-19": null,
+        "request-2": "db",
+        "request-20": null,
+        "request-21": null,
+        "request-22": null,
+        "request-23": null,
+        "request-3": "provider",
+        "request-4": "auth",
+        "request-5": "wallet",
+        "request-6": "db",
+        "request-7": "provider",
+        "request-8": "auth",
+        "request-9": "wallet"
+      }
+    },
+    {
+      "naive": [
+        {
+          "points": [],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_provider"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_provider_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_provider_commit"
+          ],
+          "charges": 2,
+          "total": 74,
+          "safe": false,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_local_charge_commit"
+          ],
+          "charges": 2,
+          "total": 74,
+          "safe": false,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_local_charge_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_done_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_done_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_provider_commit",
+            "after_provider_commit",
+            "after_provider_commit"
+          ],
+          "charges": 4,
+          "total": 148,
+          "safe": false,
+          "state": "done"
+        }
+      ],
+      "safe": [
+        {
+          "points": [],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_provider"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_provider_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_provider_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_local_charge_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_local_charge_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "before_done_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_done_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        },
+        {
+          "points": [
+            "after_provider_commit",
+            "after_provider_commit",
+            "after_provider_commit"
+          ],
+          "charges": 1,
+          "total": 37,
+          "safe": true,
+          "state": "done"
+        }
+      ]
+    }
+  ],
+  "selectedDiagnostics": []
+}
