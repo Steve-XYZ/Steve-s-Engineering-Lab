@@ -1,0 +1,55 @@
+name: integrated-research
+on:
+  push:
+    branches: [main, 'research/**']
+    paths:
+      - 'experiments/020-integrated-fulfillment/**'
+      - '.github/workflows/integrated-research.yml'
+      - 'requirements-round2.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install real toolchains
+        run: |
+          python -m pip install -r requirements-round2.txt
+          python -m playwright install --with-deps chromium
+          curl -fsSL --retry 2 --max-time 180 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          sha256sum "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/temporal"
+          curl -fsSL --retry 2 --max-time 120 https://github.com/temporalio/cli/releases/download/v1.3.0/temporal_cli_1.3.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/temporal.tar.gz"
+          sha256sum "$RUNNER_TEMP/temporal.tar.gz"
+          tar -xzf "$RUNNER_TEMP/temporal.tar.gz" -C "$RUNNER_TEMP/temporal"
+          "$RUNNER_TEMP/temporal/temporal" --version
+          echo "TEMPORAL_BIN=$RUNNER_TEMP/temporal/temporal" >> "$GITHUB_ENV"
+      - name: Check formal model
+        run: lean experiments/020-integrated-fulfillment/Model.lean
+      - name: Start Aspire Dashboard
+        run: |
+          docker pull mcr.microsoft.com/aspire/dashboard:13.6.5
+          docker image inspect mcr.microsoft.com/aspire/dashboard:13.6.5 --format '{{json .RepoDigests}}'
+          docker run --rm -d --name lab-aspire -p 127.0.0.1:18888:18888 -p 127.0.0.1:4318:18890 -e ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS=true -e Dashboard__Api__Enabled=true -e Dashboard__Api__AuthMode=Unsecured mcr.microsoft.com/aspire/dashboard:13.6.5
+      - name: Execute shared system and detection matrix
+        run: python -u experiments/020-integrated-fulfillment/run.py
+      - name: Capture dashboard logs and clean up
+        if: always()
+        run: |
+          mkdir -p experiments/020-integrated-fulfillment/artifacts
+          docker logs lab-aspire > experiments/020-integrated-fulfillment/artifacts/dashboard.log 2>&1 || true
+          docker rm -f lab-aspire || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-fulfillment-evidence
+          path: experiments/020-integrated-fulfillment/artifacts/
+          retention-days: 30
