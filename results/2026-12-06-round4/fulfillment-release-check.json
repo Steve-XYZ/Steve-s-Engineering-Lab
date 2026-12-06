@@ -1,0 +1,426 @@
+{
+  "tested_commit": "8489ed95da84d8681d12b66cbcd7e518ca5997fd",
+  "experiment": "021",
+  "input": {
+    "tenant": 0,
+    "order_id": 42,
+    "quantity": 2
+  },
+  "host": "Linux x86_64",
+  "python": "3.12.14",
+  "postgres": {
+    "version": "16.6",
+    "image": [
+      "postgres@sha256:1d04b9ba1d4996401f2552b51beda8187f175c0645c091e4781134fc9c9a3eef"
+    ]
+  },
+  "temporal_cli": "temporal version 1.3.0 (Server 1.27.1, UI 2.36.0)",
+  "temporal_sdk": "1.9.0",
+  "psycopg2": "2.9.10",
+  "cases": [
+    {
+      "case": "clean",
+      "outcome": "shipped",
+      "dispatch_attempts": [
+        1
+      ],
+      "dispatch_acknowledged": true,
+      "worker_kills": 0,
+      "recovery_seconds": null,
+      "elapsed_seconds": 0.928,
+      "replay": true,
+      "violations": [],
+      "before_retry": null,
+      "final": {
+        "stock": [
+          3,
+          0,
+          2
+        ],
+        "reservations": [
+          [
+            0,
+            42,
+            2,
+            "shipped"
+          ]
+        ],
+        "intents": [
+          [
+            0,
+            42,
+            "fulfillment:42"
+          ]
+        ],
+        "receipts": [
+          {
+            "tenant": 0,
+            "order_id": 42,
+            "quantity": 2,
+            "key": "fulfillment:42",
+            "outcome": "accepted",
+            "reservation_seen": "pending"
+          }
+        ],
+        "calls": [
+          "fulfillment:42"
+        ]
+      }
+    },
+    {
+      "case": "crash",
+      "outcome": "shipped",
+      "dispatch_attempts": [
+        2
+      ],
+      "dispatch_acknowledged": true,
+      "worker_kills": 1,
+      "recovery_seconds": 16.204,
+      "elapsed_seconds": 17.06,
+      "replay": true,
+      "violations": [],
+      "before_retry": {
+        "stock": [
+          3,
+          2,
+          0
+        ],
+        "reservations": [
+          [
+            0,
+            42,
+            2,
+            "pending"
+          ]
+        ],
+        "intents": [
+          [
+            0,
+            42,
+            "fulfillment:42"
+          ]
+        ],
+        "receipts": [
+          {
+            "tenant": 0,
+            "order_id": 42,
+            "quantity": 2,
+            "key": "fulfillment:42",
+            "outcome": "accepted",
+            "reservation_seen": "pending"
+          }
+        ],
+        "calls": [
+          "fulfillment:42"
+        ]
+      },
+      "final": {
+        "stock": [
+          3,
+          0,
+          2
+        ],
+        "reservations": [
+          [
+            0,
+            42,
+            2,
+            "shipped"
+          ]
+        ],
+        "intents": [
+          [
+            0,
+            42,
+            "fulfillment:42"
+          ]
+        ],
+        "receipts": [
+          {
+            "tenant": 0,
+            "order_id": 42,
+            "quantity": 2,
+            "key": "fulfillment:42",
+            "outcome": "accepted",
+            "reservation_seen": "pending"
+          }
+        ],
+        "calls": [
+          "fulfillment:42",
+          "fulfillment:42"
+        ]
+      }
+    },
+    {
+      "case": "unstable-key",
+      "outcome": "shipped",
+      "dispatch_attempts": [
+        2
+      ],
+      "dispatch_acknowledged": true,
+      "worker_kills": 1,
+      "recovery_seconds": 16.129,
+      "elapsed_seconds": 17.108,
+      "replay": true,
+      "violations": [
+        "duplicate shipment"
+      ],
+      "before_retry": {
+        "stock": [
+          3,
+          2,
+          0
+        ],
+        "reservations": [
+          [
+            0,
+            42,
+            2,
+            "pending"
+          ]
+        ],
+        "intents": [
+          [
+            0,
+            42,
+            "fulfillment:42"
+          ]
+        ],
+        "receipts": [
+          {
+            "tenant": 0,
+            "order_id": 42,
+            "quantity": 2,
+            "key": "fulfillment:42:attempt-1",
+            "outcome": "accepted",
+            "reservation_seen": "pending"
+          }
+        ],
+        "calls": [
+          "fulfillment:42:attempt-1"
+        ]
+      },
+      "final": {
+        "stock": [
+          3,
+          0,
+          2
+        ],
+        "reservations": [
+          [
+            0,
+            42,
+            2,
+            "shipped"
+          ]
+        ],
+        "intents": [
+          [
+            0,
+            42,
+            "fulfillment:42"
+          ]
+        ],
+        "receipts": [
+          {
+            "tenant": 0,
+            "order_id": 42,
+            "quantity": 2,
+            "key": "fulfillment:42:attempt-1",
+            "outcome": "accepted",
+            "reservation_seen": "pending"
+          },
+          {
+            "tenant": 0,
+            "order_id": 42,
+            "quantity": 2,
+            "key": "fulfillment:42:attempt-2",
+            "outcome": "accepted",
+            "reservation_seen": "pending"
+          }
+        ],
+        "calls": [
+          "fulfillment:42:attempt-1",
+          "fulfillment:42:attempt-2"
+        ]
+      }
+    },
+    {
+      "case": "early-dispatch",
+      "outcome": "shipped",
+      "dispatch_attempts": [
+        1
+      ],
+      "dispatch_acknowledged": true,
+      "worker_kills": 0,
+      "recovery_seconds": null,
+      "elapsed_seconds": 0.905,
+      "replay": true,
+      "violations": [
+        "shipment before committed reservation"
+      ],
+      "before_retry": null,
+      "final": {
+        "stock": [
+          3,
+          0,
+          2
+        ],
+        "reservations": [
+          [
+            0,
+            42,
+            2,
+            "shipped"
+          ]
+        ],
+        "intents": [
+          [
+            0,
+            42,
+            "fulfillment:42"
+          ]
+        ],
+        "receipts": [
+          {
+            "tenant": 0,
+            "order_id": 42,
+            "quantity": 2,
+            "key": "fulfillment:42",
+            "outcome": "accepted",
+            "reservation_seen": null
+          }
+        ],
+        "calls": [
+          "fulfillment:42",
+          "fulfillment:42"
+        ]
+      }
+    },
+    {
+      "case": "missing-intent",
+      "outcome": "blocked",
+      "dispatch_attempts": [
+        1
+      ],
+      "dispatch_acknowledged": true,
+      "worker_kills": 0,
+      "recovery_seconds": null,
+      "elapsed_seconds": 0.528,
+      "replay": true,
+      "violations": [],
+      "before_retry": null,
+      "final": {
+        "stock": [
+          5,
+          0,
+          0
+        ],
+        "reservations": [],
+        "intents": [],
+        "receipts": [],
+        "calls": []
+      }
+    },
+    {
+      "case": "unknown",
+      "outcome": "pending",
+      "dispatch_attempts": [
+        3
+      ],
+      "dispatch_acknowledged": false,
+      "worker_kills": 0,
+      "recovery_seconds": null,
+      "elapsed_seconds": 2.916,
+      "replay": true,
+      "violations": [],
+      "before_retry": null,
+      "final": {
+        "stock": [
+          3,
+          2,
+          0
+        ],
+        "reservations": [
+          [
+            0,
+            42,
+            2,
+            "pending"
+          ]
+        ],
+        "intents": [
+          [
+            0,
+            42,
+            "fulfillment:42"
+          ]
+        ],
+        "receipts": [
+          {
+            "tenant": 0,
+            "order_id": 42,
+            "quantity": 2,
+            "key": "fulfillment:42",
+            "outcome": "accepted",
+            "reservation_seen": "pending"
+          }
+        ],
+        "calls": [
+          "fulfillment:42",
+          "fulfillment:42",
+          "fulfillment:42"
+        ]
+      }
+    },
+    {
+      "case": "rejection",
+      "outcome": "released",
+      "dispatch_attempts": [
+        1
+      ],
+      "dispatch_acknowledged": true,
+      "worker_kills": 0,
+      "recovery_seconds": null,
+      "elapsed_seconds": 0.939,
+      "replay": true,
+      "violations": [],
+      "before_retry": null,
+      "final": {
+        "stock": [
+          5,
+          0,
+          0
+        ],
+        "reservations": [
+          [
+            0,
+            42,
+            2,
+            "released"
+          ]
+        ],
+        "intents": [
+          [
+            0,
+            42,
+            "fulfillment:42"
+          ]
+        ],
+        "receipts": [
+          {
+            "tenant": 0,
+            "order_id": 42,
+            "quantity": 2,
+            "key": "fulfillment:42",
+            "outcome": "rejected",
+            "reservation_seen": "pending"
+          }
+        ],
+        "calls": [
+          "fulfillment:42"
+        ]
+      }
+    }
+  ]
+}
