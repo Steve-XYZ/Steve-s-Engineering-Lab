@@ -44,3 +44,7 @@ Six experiments extend the first research wave to real formal proofs, durable wo
 | [019](experiments/019-temporal-replay) | Can fresh tests pass while an upgrade breaks recorded workflow histories? | Temporal |
 
 See [round-two results](RESULTS-ROUND2.md) and the [advanced research workflow](.github/workflows/advanced-research.yml). Each experiment requires its named tool; missing tooling is a failed or unexecuted arm, never a substitute pass. No rollout to real projects is implied.
+
+## Integrated research: round three
+
+[020: Integrated multi-tenant fulfillment](experiments/020-integrated-fulfillment) combines Lean, Temporal, Pact, real SQLite-backed HTTP services, OpenTelemetry and Aspire in one system. Compare the same scenarios with smoke checks, consumer contracts, model replay, independent reconciliation and telemetry. See [round-three results](RESULTS-ROUND3.md) and the [integrated research workflow](.github/workflows/integrated-research.yml).

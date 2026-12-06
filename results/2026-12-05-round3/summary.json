@@ -1,0 +1,703 @@
+{
+  "testedRevision": "1424111050c4ddb90f5c5d7d71657cdf64da4843",
+  "runId": 47547227949,
+  "jobId": 145758476355,
+  "conclusion": "success",
+  "result": {
+    "id": "020",
+    "scenarios": 15,
+    "faultScenarios": 7,
+    "cleanControls": 8,
+    "smokeDetected": 0,
+    "combinedDetected": 7,
+    "cleanFalsePositives": 0,
+    "workflowHistories": 17,
+    "workerKills": 3,
+    "serverRestarts": 1,
+    "checks": {
+      "pact": 2,
+      "lean": 3,
+      "reconciliation": 4,
+      "telemetry": 2
+    },
+    "rows": [
+      {
+        "case": "clean",
+        "fault": false,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [],
+        "expectedDetection": [],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 3,
+          "detached": 0,
+          "correlatedLogs": 3,
+          "httpErrors": [],
+          "traceId": "f1d919e42f88136189f1287b64a1c477"
+        }
+      },
+      {
+        "case": "contention",
+        "fault": false,
+        "smokePassed": true,
+        "outcomes": [
+          "insufficient",
+          "shipped",
+          "shipped"
+        ],
+        "workflowHistories": 3,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [],
+        "expectedDetection": [],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 7,
+          "detached": 0,
+          "correlatedLogs": 7,
+          "httpErrors": [
+            {
+              "service": "integrated-inventory",
+              "path": "/reserve",
+              "status": 409
+            }
+          ],
+          "traceId": "bb6ba409f8c7bbb2ab2a7677730a8134"
+        }
+      },
+      {
+        "case": "declined",
+        "fault": false,
+        "smokePassed": true,
+        "outcomes": [
+          "declined"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [],
+        "expectedDetection": [],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 0,
+          "detached": 0,
+          "correlatedLogs": 0,
+          "httpErrors": [],
+          "traceId": "f617114dfe997a9e88426dcee22d8e34"
+        }
+      },
+      {
+        "case": "reject-carrier",
+        "fault": false,
+        "smokePassed": true,
+        "outcomes": [
+          "compensated"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [],
+        "expectedDetection": [],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 3,
+          "detached": 0,
+          "correlatedLogs": 3,
+          "httpErrors": [
+            {
+              "service": "integrated-carrier",
+              "path": "/dispatch",
+              "status": 422
+            }
+          ],
+          "traceId": "9a7c370ca0c5331bd2fbde94b2b61b21"
+        }
+      },
+      {
+        "case": "carrier-retry",
+        "fault": false,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [],
+        "expectedDetection": [],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 4,
+          "detached": 0,
+          "correlatedLogs": 4,
+          "httpErrors": [
+            {
+              "service": "integrated-carrier",
+              "path": "/dispatch",
+              "status": 503
+            }
+          ],
+          "traceId": "23e8474e78b7585532c7de86bb7bfba0"
+        }
+      },
+      {
+        "case": "reserve-retry",
+        "fault": false,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [],
+        "expectedDetection": [],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 4,
+          "detached": 0,
+          "correlatedLogs": 4,
+          "httpErrors": [
+            {
+              "service": "integrated-inventory",
+              "path": "/reserve",
+              "status": 503
+            }
+          ],
+          "traceId": "5e7626d8f3385c3eb2788f1b0da2a547"
+        }
+      },
+      {
+        "case": "worker-crash",
+        "fault": false,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 1,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [],
+        "expectedDetection": [],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 4,
+          "detached": 0,
+          "correlatedLogs": 4,
+          "httpErrors": [],
+          "traceId": "16f760098f2451ccf4e9e60fc42e404b"
+        }
+      },
+      {
+        "case": "server-restart",
+        "fault": false,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": true,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [],
+        "expectedDetection": [],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 3,
+          "detached": 0,
+          "correlatedLogs": 3,
+          "httpErrors": [],
+          "traceId": "19afb9f157d862db2d1decabb5561b82"
+        }
+      },
+      {
+        "case": "duplicate-reserve",
+        "fault": true,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": false,
+          "reconciliation": false,
+          "telemetry": true
+        },
+        "detectedBy": [
+          "lean",
+          "reconciliation"
+        ],
+        "expectedDetection": [
+          "lean",
+          "reconciliation"
+        ],
+        "reconciliation": {
+          "passed": false,
+          "issues": [
+            "tenant 0 held aggregate mismatch"
+          ]
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 4,
+          "detached": 0,
+          "correlatedLogs": 4,
+          "httpErrors": [
+            {
+              "service": "integrated-inventory",
+              "path": "/reserve",
+              "status": 503
+            }
+          ],
+          "traceId": "d0c49e0466a7b18d0bbf00a05b91c14e"
+        }
+      },
+      {
+        "case": "duplicate-carrier",
+        "fault": true,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 1,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": false,
+          "telemetry": true
+        },
+        "detectedBy": [
+          "reconciliation"
+        ],
+        "expectedDetection": [
+          "reconciliation"
+        ],
+        "reconciliation": {
+          "passed": false,
+          "issues": [
+            "carrier effects differ from shipped orders"
+          ]
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 4,
+          "detached": 0,
+          "correlatedLogs": 4,
+          "httpErrors": [],
+          "traceId": "28d2f19bbf4a11158bd63c8fe2932b83"
+        }
+      },
+      {
+        "case": "wrong-units",
+        "fault": true,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": false,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [
+          "pact"
+        ],
+        "expectedDetection": [
+          "pact"
+        ],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 3,
+          "detached": 0,
+          "correlatedLogs": 3,
+          "httpErrors": [],
+          "traceId": "de98b2f1aaae651701cbee3986a044ca"
+        }
+      },
+      {
+        "case": "tenant-leak",
+        "fault": true,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": false,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": true
+        },
+        "detectedBy": [
+          "pact"
+        ],
+        "expectedDetection": [
+          "pact"
+        ],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 3,
+          "detached": 0,
+          "correlatedLogs": 3,
+          "httpErrors": [],
+          "traceId": "161ff135d7b387d12a7c12993a2b2334"
+        }
+      },
+      {
+        "case": "lost-ship",
+        "fault": true,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": false,
+          "reconciliation": false,
+          "telemetry": true
+        },
+        "detectedBy": [
+          "lean",
+          "reconciliation"
+        ],
+        "expectedDetection": [
+          "lean",
+          "reconciliation"
+        ],
+        "reconciliation": {
+          "passed": false,
+          "issues": [
+            "tenant 0 held aggregate mismatch",
+            "tenant 0 shipped aggregate mismatch"
+          ]
+        },
+        "telemetry": {
+          "passed": true,
+          "connected": 3,
+          "detached": 0,
+          "correlatedLogs": 3,
+          "httpErrors": [],
+          "traceId": "59b38a8297fc814aa82f2aaa019cf077"
+        }
+      },
+      {
+        "case": "detached",
+        "fault": true,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 0,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": true,
+          "reconciliation": true,
+          "telemetry": false
+        },
+        "detectedBy": [
+          "telemetry"
+        ],
+        "expectedDetection": [
+          "telemetry"
+        ],
+        "reconciliation": {
+          "passed": true,
+          "issues": []
+        },
+        "telemetry": {
+          "passed": false,
+          "connected": 2,
+          "detached": 1,
+          "correlatedLogs": 3,
+          "httpErrors": [],
+          "traceId": "c045f1fe4ce8589f4151679346b4cab4"
+        }
+      },
+      {
+        "case": "compound",
+        "fault": true,
+        "smokePassed": true,
+        "outcomes": [
+          "shipped"
+        ],
+        "workflowHistories": 1,
+        "historyReplayPassed": true,
+        "workerKills": 1,
+        "serverRestartVerified": false,
+        "checks": {
+          "pact": true,
+          "lean": false,
+          "reconciliation": false,
+          "telemetry": false
+        },
+        "detectedBy": [
+          "lean",
+          "reconciliation",
+          "telemetry"
+        ],
+        "expectedDetection": [
+          "lean",
+          "reconciliation",
+          "telemetry"
+        ],
+        "reconciliation": {
+          "passed": false,
+          "issues": [
+            "tenant 0 held aggregate mismatch",
+            "carrier effects differ from shipped orders"
+          ]
+        },
+        "telemetry": {
+          "passed": false,
+          "connected": 3,
+          "detached": 2,
+          "correlatedLogs": 5,
+          "httpErrors": [
+            {
+              "service": "integrated-inventory",
+              "path": "/reserve",
+              "status": 503
+            }
+          ],
+          "traceId": "6eaae22a0a38b971e028599589ec5f9c"
+        }
+      }
+    ]
+  },
+  "ablation": [
+    {
+      "omit": "pact",
+      "detected": 5,
+      "missed": [
+        "wrong-units",
+        "tenant-leak"
+      ]
+    },
+    {
+      "omit": "lean",
+      "detected": 7,
+      "missed": []
+    },
+    {
+      "omit": "reconciliation",
+      "detected": 6,
+      "missed": [
+        "duplicate-carrier"
+      ]
+    },
+    {
+      "omit": "telemetry",
+      "detected": 6,
+      "missed": [
+        "detached"
+      ]
+    }
+  ],
+  "proofAndToolDiagnostics": [
+    "2026-12-05T17:20:57.9862790Z 6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  /home/runner/work/_temp/lean.tar.zst",
+    "2026-12-05T17:21:13.2090515Z ca03976fb948b7084f4075dab55afb65915713498577ea68b483a14e3dfcd74e  /home/runner/work/_temp/temporal.tar.gz",
+    "2026-12-05T17:21:15.0611369Z 'Model.history_conservation' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T17:21:15.0612917Z 'Model.tenant_frame' depends on axioms: [propext]",
+    "2026-12-05T17:21:15.0613347Z 'Model.unrelated_order' depends on axioms: [propext]",
+    "2026-12-05T17:21:15.0613767Z 'Model.duplicate_reserve' depends on axioms: [propext]",
+    "2026-12-05T17:21:15.0614192Z 'Model.shipped_terminal' depends on axioms: [propext]",
+    "2026-12-05T17:21:15.0614574Z 'Model.released_terminal' depends on axioms: [propext]",
+    "2026-12-05T17:21:30.9223437Z [\"mcr.microsoft.com/aspire/dashboard@sha256:e2b7cf9a4ead932de46c6fa2a289c7d6159cfcf06a51aa65f38253a8fae75407\"]"
+  ],
+  "artifact": {
+    "id": 15943832133,
+    "url": "https://github.com/Steve-XYZ/Steve-s-Engineering-Lab/actions/runs/47547227949/artifacts/15943832133",
+    "sizeBytes": 156788
+  },
+  "inspectedArtifact": {
+    "zipEntries": 174,
+    "workflowHistoryFiles": 17,
+    "consumerContractFiles": 2,
+    "preRestartEvents": 4,
+    "postRestartEvents": 27,
+    "pactPairings": 30,
+    "pactPairingsPassed": 27,
+    "workflowHttpSpans": 53,
+    "correlatedLogs": 53,
+    "stockCounterexamples": [
+      {
+        "case": "duplicate-reserve",
+        "tenant": 0,
+        "actual": [
+          1,
+          2,
+          2
+        ],
+        "expected": [
+          3,
+          0,
+          2
+        ]
+      },
+      {
+        "case": "lost-ship",
+        "tenant": 0,
+        "actual": [
+          3,
+          2,
+          0
+        ],
+        "expected": [
+          3,
+          0,
+          2
+        ]
+      },
+      {
+        "case": "compound",
+        "tenant": 0,
+        "actual": [
+          1,
+          2,
+          2
+        ],
+        "expected": [
+          3,
+          0,
+          2
+        ],
+        "carrierShipments": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "detachedSpans": 2
+      }
+    ]
+  }
+}
