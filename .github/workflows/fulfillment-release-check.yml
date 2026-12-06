@@ -1,0 +1,35 @@
+name: fulfillment-release-check
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/fulfillment-release-check.yml'
+      - 'experiments/021-assurance-in-workflow/*.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-temporal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the lab's pinned tools
+        run: |
+          python -m pip install temporalio==1.9.0 psycopg2-binary==2.9.10
+          curl -fsSL --retry 2 --max-time 120 https://github.com/temporalio/cli/releases/download/v1.3.0/temporal_cli_1.3.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/temporal.tar.gz"
+          tar -xzf "$RUNNER_TEMP/temporal.tar.gz" -C "$RUNNER_TEMP"
+          echo "TEMPORAL_BIN=$RUNNER_TEMP/temporal" >> "$GITHUB_ENV"
+      - name: Run dispatch recovery, controls and fault cases
+        run: python -u experiments/021-assurance-in-workflow/run.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fulfillment-release-evidence
+          path: experiments/021-assurance-in-workflow/artifacts/
+          retention-days: 30
