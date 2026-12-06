@@ -1,6 +1,6 @@
 # 021 How much engineering assurance earns a place in Steve's workflow?
 
-**Proposed for round four. Investigate further.** Build on the integrated fulfillment system from experiment 020 and measure which checks improve a release decision, which evidence helps an agent finish a task, and what each improvement costs to set up and maintain.
+**The first release check is implemented. Investigate further.** This round builds on the integrated fulfillment system from experiment 020 to measure which checks improve a release decision, which evidence helps an agent finish a task, and what each improvement costs to set up and maintain.
 
 Round three detected all seven injected faults with the combined suite and accepted all eight clean controls. Lean replay caught three, all shared with final-state SQL reconciliation. The smoke comparison was intentionally narrow, the same authors designed the faults and checks, and the study measured neither operator time nor agent performance. Use a stronger baseline, independent holdouts, and a separate workflow comparison. [Round-three results](../../RESULTS-ROUND3.md) · [Experiment 020](../020-integrated-fulfillment)
 
@@ -34,10 +34,25 @@ The first comparison measures which checks catch a fault, how early they catch i
 3. Paired workflow receipts that show the actual fix, evidence used, review outcome, rework and human interventions.
 4. A decision per technique: try one project-owned pilot, investigate a named gap, or reject the proposed use. Record the trigger, command, placement, cost ceiling, owner and removal condition for anything that earns a pilot.
 
+## Dispatch recovery release check
+
+The reservation and dispatch intent commit in a single PostgreSQL transaction. The worker reads that committed intent before calling the carrier. The carrier records the first result for a tenant and idempotency key in its own database. If dispatch exhausts retries with an ambiguous result, the workflow reports `pending` and retains the stock hold. A definitive rejection releases it.
+
+The runner waits for the carrier's committed receipt, reads both databases, and sends `SIGKILL` to the worker before Temporal can acknowledge the dispatch. The replacement worker consumes the same task queue and retries the same activity. A read from the carrier database verifies the original receipt survived and exactly one shipment exists. The carrier records what a separate inventory connection saw just before committing each receipt. The release check uses that observation to detect an early shipment with otherwise identical final business records.
+
 ## Reproduce
 
-Use the existing [020 setup and runner](../020-integrated-fulfillment#reproduce) to establish the reference on a supported host. The PostgreSQL rehearsal, holdout corpus and workflow comparisons are planned. Freeze their exact setup, versions, commands, case manifests and budgets before crossover or unsealing the holdout. The protocol specifies the first implementation slice and the criteria for expanding it. [Study protocol](PROTOCOL.md)
+Use Python 3.12, Docker, and [Temporal CLI 1.3.0](https://github.com/temporalio/cli/releases/tag/v1.3.0). From the lab root, use a virtual environment and set `TEMPORAL_BIN` to the absolute path to the CLI.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install temporalio==1.9.0 psycopg2-binary==2.9.10
+TEMPORAL_BIN=/absolute/path/to/temporal python experiments/021-assurance-in-workflow/run.py
+```
+
+The runner starts PostgreSQL 16.6 from the lab's existing `postgres:16.6-alpine` image, a local Temporal development server, the loopback carrier, and isolated worker subprocesses. It uses five units of stock and an order for two. The scenario table in `run.py` fixes the inputs and expected detections. The workflow job has a six-minute limit and retains evidence for 30 days. Local runs retain snapshots, histories, logs and `summary.json` in an ignored `artifacts/` directory. [Release workflow](../../.github/workflows/fulfillment-release-check.yml) · [020 reproduction](../020-integrated-fulfillment#reproduce)
 
 ## Results and decision
 
-The round-four experiments are unrun. The inherited result is evidence for investigating further in the lab. Project pilots and changes to installed guidance each require their own evidence and decision.
+Use this release check for the lab's PostgreSQL and Temporal fixture. The results record outcomes for its controls and injected faults. The two databases share one disposable PostgreSQL server, and the experiment exercises worker loss. Mixed-version rollout, database or server interruption, independently authored holdouts, and measured workflow impact remain open. [Release-check results](RESULTS.md) · [Study protocol](PROTOCOL.md)

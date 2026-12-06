@@ -49,6 +49,6 @@ See [round-two results](RESULTS-ROUND2.md) and the [advanced research workflow](
 
 [020: Integrated multi-tenant fulfillment](experiments/020-integrated-fulfillment) combines Lean, Temporal, Pact, real SQLite-backed HTTP services, OpenTelemetry and Aspire in one system. Compare the same scenarios with smoke checks, consumer contracts, model replay, independent reconciliation and telemetry. See [round-three results](RESULTS-ROUND3.md) and the [integrated research workflow](.github/workflows/integrated-research.yml).
 
-## Proposed research: round four
+## Release and workflow research: round four
 
-[021: Engineering assurance in Steve's workflow](experiments/021-assurance-in-workflow) proposes a PostgreSQL release rehearsal, a stronger conventional baseline with independent holdouts, and paired agent tasks. Measure which checks change a release or review decision, the cost of the evidence, and where it fits in the workflow. The round-four experiments are unrun.
+[021: Engineering assurance in Steve's workflow](experiments/021-assurance-in-workflow) runs a PostgreSQL and Temporal release check for dispatch recovery. The broader proposal compares a stronger conventional baseline with independent holdouts and paired agent tasks to measure which checks change a release or review decision and where they fit in the workflow.
