@@ -1,0 +1,264 @@
+{
+  "bundles": {
+    "A": {
+      "caught": 19,
+      "missed": [
+        "unknown_kind"
+      ],
+      "post_hoc_caught": 20
+    },
+    "B": {
+      "caught": 19,
+      "missed": [
+        "unknown_kind"
+      ],
+      "post_hoc_caught": 20
+    },
+    "C": {
+      "caught": 19,
+      "missed": [
+        "unknown_kind"
+      ],
+      "post_hoc_caught": 20
+    },
+    "D": {
+      "caught": 19,
+      "missed": [
+        "unknown_kind"
+      ],
+      "post_hoc_caught": 20
+    },
+    "E": {
+      "caught": 19,
+      "missed": [
+        "unknown_kind"
+      ],
+      "post_hoc_caught": 20
+    }
+  },
+  "detected": {
+    "A": [
+      "stale",
+      "early_write",
+      "global_id",
+      "retry_rejection",
+      "reopen",
+      "replace",
+      "exclusive",
+      "default_cap",
+      "ignore_config",
+      "zero_capture",
+      "negative_refund",
+      "over_refund",
+      "reject_close",
+      "half_down",
+      "float_fee",
+      "delta_fee",
+      "forget_other",
+      "aggregate_fee",
+      "lose_zero"
+    ],
+    "B": [
+      "stale",
+      "early_write",
+      "global_id",
+      "retry_rejection",
+      "reopen",
+      "replace",
+      "exclusive",
+      "default_cap",
+      "ignore_config",
+      "zero_capture",
+      "negative_refund",
+      "over_refund",
+      "reject_close",
+      "half_down",
+      "float_fee",
+      "delta_fee",
+      "forget_other",
+      "aggregate_fee",
+      "lose_zero"
+    ],
+    "C": [
+      "stale",
+      "early_write",
+      "global_id",
+      "retry_rejection",
+      "reopen",
+      "replace",
+      "exclusive",
+      "default_cap",
+      "ignore_config",
+      "zero_capture",
+      "negative_refund",
+      "over_refund",
+      "reject_close",
+      "half_down",
+      "float_fee",
+      "delta_fee",
+      "forget_other",
+      "aggregate_fee",
+      "lose_zero"
+    ],
+    "E": [
+      "stale",
+      "early_write",
+      "global_id",
+      "retry_rejection",
+      "reopen",
+      "replace",
+      "exclusive",
+      "default_cap",
+      "ignore_config",
+      "zero_capture",
+      "negative_refund",
+      "over_refund",
+      "reject_close",
+      "half_down",
+      "float_fee",
+      "delta_fee",
+      "forget_other",
+      "aggregate_fee",
+      "lose_zero"
+    ],
+    "model": [
+      "stale",
+      "early_write",
+      "retry_rejection",
+      "replace",
+      "exclusive",
+      "ignore_config",
+      "over_refund",
+      "reject_close",
+      "half_down",
+      "delta_fee",
+      "lose_zero"
+    ],
+    "replay": [
+      "stale",
+      "retry_rejection",
+      "delta_fee"
+    ],
+    "smoke": []
+  },
+  "grades": {
+    "A": {
+      "cases": 1555,
+      "failed": 0,
+      "first_case_step": null
+    },
+    "B": {
+      "cases": 1555,
+      "failed": 0,
+      "first_case_step": null
+    },
+    "C": {
+      "cases": 1555,
+      "failed": 0,
+      "first_case_step": null
+    },
+    "E": {
+      "cases": 1555,
+      "failed": 0,
+      "first_case_step": null
+    },
+    "clean": {
+      "cases": 1555,
+      "failed": 0,
+      "first_case_step": null
+    },
+    "starter": {
+      "cases": 1555,
+      "failed": 1555,
+      "first_case_step": [
+        1,
+        4
+      ]
+    }
+  },
+  "post_hoc": [
+    "unknown_kind"
+  ],
+  "witnesses": {
+    "aggregate_fee": [
+      1031,
+      4
+    ],
+    "default_cap": [
+      1049,
+      2
+    ],
+    "delta_fee": [
+      70,
+      5
+    ],
+    "early_write": [
+      1,
+      1
+    ],
+    "exclusive": [
+      1026,
+      4
+    ],
+    "float_fee": [
+      1054,
+      2
+    ],
+    "forget_other": [
+      1025,
+      14
+    ],
+    "global_id": [
+      1055,
+      6
+    ],
+    "half_down": [
+      6,
+      4
+    ],
+    "ignore_config": [
+      1035,
+      2
+    ],
+    "lose_zero": [
+      9,
+      6
+    ],
+    "negative_refund": [
+      1031,
+      6
+    ],
+    "over_refund": [
+      73,
+      6
+    ],
+    "reject_close": [
+      9,
+      6
+    ],
+    "reopen": [
+      65,
+      6
+    ],
+    "replace": [
+      1,
+      5
+    ],
+    "retry_rejection": [
+      10,
+      4
+    ],
+    "stale": [
+      1,
+      5
+    ],
+    "unknown_kind": [
+      1031,
+      8
+    ],
+    "zero_capture": [
+      1025,
+      2
+    ]
+  }
+}
