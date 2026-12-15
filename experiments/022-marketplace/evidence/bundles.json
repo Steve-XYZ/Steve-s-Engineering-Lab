@@ -1,0 +1,93 @@
+{
+  "smoke": [],
+  "replay": [
+    "gap",
+    "repricing",
+    "stale_wallet",
+    "tie"
+  ],
+  "model": [
+    "pool_scope",
+    "stale_report",
+    "stale_wallet",
+    "waiver_order"
+  ],
+  "A": [
+    "denial",
+    "drop_rejection",
+    "float",
+    "gap",
+    "legacy_debits",
+    "lost_ack",
+    "negative",
+    "payload",
+    "plan_overflow",
+    "pool_scope",
+    "repricing",
+    "tie",
+    "waiver_order",
+    "wrong_day"
+  ],
+  "B": [
+    "denial",
+    "drop_rejection",
+    "float",
+    "gap",
+    "legacy_debits",
+    "lost_ack",
+    "negative",
+    "plan_overflow",
+    "pool_scope",
+    "repricing",
+    "tie",
+    "waiver_order"
+  ],
+  "C": [
+    "denial",
+    "drop_rejection",
+    "gap",
+    "legacy_debits",
+    "lost_ack",
+    "negative",
+    "payload",
+    "plan_overflow",
+    "pool_scope",
+    "repricing",
+    "stale_report",
+    "stale_wallet",
+    "tie",
+    "waiver_order"
+  ],
+  "D": [
+    "denial",
+    "drop_rejection",
+    "float",
+    "gap",
+    "legacy_debits",
+    "lost_ack",
+    "negative",
+    "plan_overflow",
+    "pool_scope",
+    "repricing",
+    "tie",
+    "waiver_order",
+    "wrong_day"
+  ],
+  "E": [
+    "denial",
+    "drop_rejection",
+    "gap",
+    "legacy_debits",
+    "lost_ack",
+    "negative",
+    "payload",
+    "plan_overflow",
+    "pool_scope",
+    "repricing",
+    "stale_report",
+    "stale_wallet",
+    "tie",
+    "waiver_order",
+    "wrong_day"
+  ]
+}

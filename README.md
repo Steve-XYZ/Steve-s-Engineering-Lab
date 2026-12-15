@@ -52,3 +52,5 @@ See [round-two results](RESULTS-ROUND2.md) and the [advanced research workflow](
 ## Agent benchmarks
 
 [021: Settlement callback repairs](experiments/021-agent-settlement) compares four coding sessions and a second-model review. Replay the submissions locally against an independent ledger oracle and 20 single-fault variants.
+
+[022: Marketplace upgrade](experiments/022-marketplace) adds three persistent stores, crash recovery, competing workers, corrections and a shared fee waiver. Compare five submissions, 16 witnessed mutations and a 50,000-order wallet read experiment.
