@@ -48,3 +48,7 @@ See [round-two results](RESULTS-ROUND2.md) and the [advanced research workflow](
 ## Integrated research: round three
 
 [020: Integrated multi-tenant fulfillment](experiments/020-integrated-fulfillment) combines Lean, Temporal, Pact, real SQLite-backed HTTP services, OpenTelemetry and Aspire in one system. Compare the same scenarios with smoke checks, consumer contracts, model replay, independent reconciliation and telemetry. See [round-three results](RESULTS-ROUND3.md) and the [integrated research workflow](.github/workflows/integrated-research.yml).
+
+## Agent benchmarks
+
+[021: Settlement callback repairs](experiments/021-agent-settlement) compares four coding sessions and a second-model review. Replay the submissions locally against an independent ledger oracle and 20 single-fault variants.
